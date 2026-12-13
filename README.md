@@ -31,27 +31,14 @@ This portfolio serves as a central place to showcase my projects, skills, experi
 
 ## Projects Featured
 
-### EPS-TOPIK Exam Platform
-A team-based full-stack project for conducting Korean language examinations online.
+### Prism Launcher
+A fast, customizable, offline-first Android launcher. [GitHub](https://github.com/aksbhgt/prism-launcher)
 
-The platform is being developed to support exam management, student testing, results, and administrative functionality.
+### CareerAutopilot
+AI-powered resume analyzer, resume improver and interview preparation platform for Indian students and freshers. [GitHub](https://github.com/aksbhgt/careerpilot-ai)
 
-**Status:** In Development
-
-### Personal Portfolio
-The website you're currently viewing — designed and developed from scratch to showcase my work, skills, and development journey.
-
-**Status:** Live
-
-### GymLog
-A mobile application concept focused on workout tracking, gym progress, and organizing training data.
-
-**Status:** Planning
-
-### Mini Builds
-A collection of smaller UI experiments, web development concepts, and technical ideas created while learning and experimenting with new technologies.
-
-**Status:** Ongoing
+### QuoteFlow
+Professional quotation and invoice management app for Indian freelancers and businesses. [GitHub](https://github.com/aksbhgt/quoteflow)
 
 ---
 
