@@ -101,3 +101,44 @@ lightbox.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeLightbox();
 });
+
+// Project preview lightbox
+const projectLightbox = document.getElementById('project-lightbox');
+const projectLightboxImg = document.getElementById('project-lightbox-img');
+const projectLightboxClose = document.getElementById('project-close');
+
+function openProjectLightbox(img) {
+  projectLightboxImg.src = img.src;
+  projectLightboxImg.alt = img.alt;
+  projectLightbox.classList.add('open');
+  projectLightbox.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProjectLightbox() {
+  projectLightbox.classList.remove('open');
+  projectLightbox.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.project-card .project-img').forEach((img) => {
+  img.addEventListener('click', () => openProjectLightbox(img));
+  img.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openProjectLightbox(img);
+    }
+  });
+});
+
+projectLightboxClose.addEventListener('click', closeProjectLightbox);
+
+projectLightbox.addEventListener('click', (e) => {
+  if (e.target === projectLightbox) closeProjectLightbox();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && projectLightbox.classList.contains('open')) {
+    closeProjectLightbox();
+  }
+});

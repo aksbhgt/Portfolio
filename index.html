@@ -354,6 +354,9 @@
               class="project-img"
               src="assets/prism-launcher.webp"
               alt="Prism Launcher interface preview"
+              role="button"
+              tabindex="0"
+              aria-label="Open Prism Launcher preview"
               width="1280"
               height="960"
               loading="lazy"
@@ -377,6 +380,9 @@
               class="project-img"
               src="assets/career-autopilot.webp"
               alt="CareerAutopilot resume and interview preparation preview"
+              role="button"
+              tabindex="0"
+              aria-label="Open CareerAutopilot preview"
               width="1280"
               height="960"
               loading="lazy"
@@ -400,6 +406,9 @@
               class="project-img"
               src="assets/quoteflow.webp"
               alt="QuoteFlow quotation and invoice management preview"
+              role="button"
+              tabindex="0"
+              aria-label="Open QuoteFlow preview"
               width="1280"
               height="960"
               loading="lazy"
@@ -475,6 +484,11 @@
 <div id="cert-lightbox" class="cert-lightbox" aria-hidden="true">
   <button class="cert-close" id="cert-close" aria-label="Close">×</button>
   <img id="cert-lightbox-img" src="" alt="Certificate full view" />
+</div>
+<!-- PROJECT LIGHTBOX -->
+<div id="project-lightbox" class="cert-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project preview">
+  <button class="cert-close" id="project-close" aria-label="Close">×</button>
+  <img id="project-lightbox-img" src="" alt="" />
 </div>
 <script src="script.js"></script>
 </body>
