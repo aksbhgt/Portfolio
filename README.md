@@ -1,146 +1,70 @@
 # Akash Bhagat — Personal Portfolio
 
-A clean, responsive personal portfolio showcasing my journey as a BCA student, my technical skills, projects, and ongoing work in web and application development.
+A responsive personal portfolio showcasing my work, skills, education, and ongoing development as a BCA student.
 
-🌐 **Live Portfolio:** [View Website](https://aksbhgt.github.io/Portfolio/)
-
----
-
-## About
-
-I'm **Akash Bhagat**, a second-year BCA student interested in software development, web technologies, UI/UX, and building practical digital products.
-
-This portfolio serves as a central place to showcase my projects, skills, experiments, and progress as I continue learning and developing as a computer science student.
-
----
+🌐 **Live Portfolio:** [aksbhgt.github.io/Portfolio](https://aksbhgt.github.io/Portfolio/)
 
 ## Features
 
-- Clean and minimal responsive design
-- Smooth scroll and reveal animations
-- Interactive navigation
-- About and education sections
-- Technical and creative skills
-- Project showcase
-- Social profile integration
-- Functional contact form
-- Responsive layout for different screen sizes
-- Deployed using GitHub Pages
-
----
-
-## Projects Featured
-
-### Prism Launcher
-A fast, customizable, offline-first Android launcher. [GitHub](https://github.com/aksbhgt/prism-launcher)
-
-### CareerAutopilot
-AI-powered resume analyzer, resume improver and interview preparation platform for Indian students and freshers. [GitHub](https://github.com/aksbhgt/careerpilot-ai)
-
-### QuoteFlow
-Professional quotation and invoice management app for Indian freelancers and businesses. [GitHub](https://github.com/aksbhgt/quoteflow)
-
----
+- Responsive single-page portfolio with smooth scrolling and reveal animations
+- About, education, certification, skills, services, projects, and contact sections
+- Accessible certificate and project image previews
+- Contact form powered by Web3Forms
+- React components and TypeScript, built with Vite
 
 ## Tech Stack
 
-**Frontend**
-
-- HTML5
-- CSS3
-- JavaScript
-
-**Tools & Workflow**
-
-- Visual Studio Code
-- Git
-- GitHub
-- GitHub Pages
-
-**Contact Form**
-
-- Web3Forms API
-
----
+- React and TypeScript
+- Vite
+- CSS
+- Web3Forms
+- GitHub Pages (deployed through GitHub Actions)
 
 ## Project Structure
 
 ```text
 Portfolio/
-│
-├── index.html
-├── styles.css
-├── script.js
-│
-├── assets/
-│   ├── personal-portfolio.jpg
-│   ├── eps-topik.jpg
-│   └── tech-enthusiast.jpg
-│
-└── README.md
+├── assets/                 # Portfolio images
+├── src/
+│   ├── App.tsx             # Page sections and interactive behavior
+│   └── main.tsx            # React entry point
+├── .github/workflows/
+│   └── deploy.yml          # GitHub Pages build and deployment
+├── index.html              # Vite HTML entry point and page metadata
+├── styles.css              # Responsive site styles
+├── tsconfig.json
+├── vite.config.ts
+└── package.json
 ```
 
----
+## Run Locally
 
-## Running Locally
-
-Clone the repository:
+Install dependencies and start the Vite development server:
 
 ```bash
-git clone https://github.com/aksbhgt/Portfolio.git
+npm ci
+npm run dev
 ```
 
-Enter the project directory:
+Type-check and create the production build:
 
 ```bash
-cd Portfolio
+npm run build
 ```
 
-Then open `index.html` in your browser.
+Preview the production build locally:
 
-For development, you can also use a local server such as the **Live Server** extension in VS Code.
-
----
+```bash
+npm run preview
+```
 
 ## Deployment
 
-The portfolio is deployed using **GitHub Pages** from the `main` branch.
+Pushes to `main` run the workflow in `.github/workflows/deploy.yml`. It type-checks and builds the site, then deploys the `dist/` output to GitHub Pages. The Vite base path is configured for the repository URL, `https://aksbhgt.github.io/Portfolio/`.
 
-Every time changes are pushed to the repository, the deployed portfolio can be updated through the GitHub Pages deployment workflow.
+## Connect
 
-```bash
-git add .
-git commit -m "Update portfolio"
-git push
-```
-
----
-
-## Connect With Me
-
-I'm currently learning, building projects, and exploring opportunities to gain practical development experience.
-
-- **Portfolio:** [aksbhgt.github.io/Portfolio](https://aksbhgt.github.io/Portfolio/)
 - **GitHub:** [github.com/aksbhgt](https://github.com/aksbhgt)
-- **Email:** aksbhgt@gmail.com
+- **Email:** [aksbhgt@gmail.com](mailto:aksbhgt@gmail.com)
 
----
-
-## Future Improvements
-
-The portfolio will continue evolving as I build more projects and expand my technical skills.
-
-Planned improvements include:
-
-- Adding new development projects
-- Expanding project case studies
-- Adding project demos and source-code links
-- Improving accessibility and performance
-- Exploring application development
-- Continuing UI/UX experimentation
-
----
-
-<p align="center">
-  Built and maintained by <strong>Akash Bhagat</strong>
-</p>
+Built and maintained by **Akash Bhagat**.

@@ -1,0 +1,763 @@
+import { useEffect, useState, type FormEvent } from "react";
+import portrait from "../assets/akash-portrait.jpg";
+import careerAutopilot from "../assets/career-autopilot.webp";
+import certificate1 from "../assets/certificate-1.jpg";
+import certificate2 from "../assets/certificate-2.jpg";
+import certificate3 from "../assets/certificate-3.jpg";
+import quoteFlow from "../assets/quoteflow.webp";
+import techEnthusiast from "../assets/tech-enthusiast.png";
+
+type LightboxImage = {
+  src: string;
+  alt: string;
+};
+
+const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/akash.bhagatt/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/akash-bhagat10/" },
+  { label: "GitHub", href: "https://github.com/aksbhgt" },
+];
+
+const certificates = [
+  {
+    image: certificate1,
+    alt: "Design-o-thon certificate",
+    title: "Design-o-thon",
+    issuer: "Inspiria Knowledge Campus · 2026",
+    note: "Completed a 1-Day Designathon, designing a user-focused shopping website UI/UX while applying design thinking, visual hierarchy, and rapid prototyping under time constraints.",
+  },
+  {
+    image: certificate2,
+    alt: "freeCodeCamp Python certification",
+    title: "Python Certification",
+    issuer: "freeCodeCamp · 2026",
+    note: "Completed the freeCodeCamp Python course, developing a foundation in Python programming, problem-solving, and core programming concepts through hands-on practice.",
+  },
+  {
+    image: certificate3,
+    alt: "GitKraken Foundations of AI for Software Development certificate",
+    title: "Foundations of AI for Software Development",
+    issuer: "GitKraken · 2026",
+    note: "Completed the GitKraken Learn AI for Software Development course, gaining practical insights into AI-assisted software development workflows and modern development practices.",
+  },
+];
+
+const skillGroups = [
+  {
+    heading: "Frontend & Web",
+    skills: [
+      "HTML5 & Semantic Markup",
+      "CSS3, Grid & Responsive UI",
+      "JavaScript (ES6+) & DOM",
+      "Git & GitHub Workflow",
+      "UI Polish & Layout Craft",
+    ],
+  },
+  {
+    heading: "App & Backend",
+    skills: [
+      "Python Fundamentals",
+      "React Native & Expo Basics",
+      "API & Data Concepts",
+      "Structured Problem Solving",
+    ],
+  },
+  {
+    heading: "Design & AI Workflow",
+    skills: [
+      "UI/UX Wireframing & Hierarchy",
+      "AI-Assisted Coding & Prototyping",
+      "Visual Assets & Media Prep",
+    ],
+  },
+];
+
+const services = [
+  {
+    title: "Responsive Web & Landing Pages",
+    description:
+      "Clean, mobile-friendly portfolios, product showcases, and static sites built with HTML, CSS, and JavaScript.",
+  },
+  {
+    title: "UI / UX & Visual Polish",
+    description:
+      "Layout refinement, spacing and typography hierarchy, component styling, and interactive previews.",
+  },
+  {
+    title: "App & Prototype Collaboration",
+    description:
+      "Early-stage UI screens, interactive flows, and collaborative builds for student and small-business tools.",
+  },
+  {
+    title: "Creative & Digital Assets",
+    description:
+      "Clean card previews, social graphics, posters, and lightweight visual assets for launches.",
+  },
+  {
+    title: "Coding & Logic Support",
+    description:
+      "Practical help with Python, web fundamentals, debugging, and academic or mini-project logic.",
+  },
+];
+
+const projects = [
+  {
+    title: "Prism Launcher",
+    category: "ANDROID LAUNCHER",
+    description:
+      "A fast, customizable, offline-first Android launcher.",
+    href: "https://github.com/aksbhgt/prism-launcher",
+    image: null,
+    alt: "Prism Launcher interface preview",
+  },
+  {
+    title: "CareerAutopilot",
+    category: "CAREER PREPARATION",
+    description:
+      "AI-powered resume analyzer, resume improver and interview preparation platform for Indian students and freshers.",
+    href: "https://github.com/aksbhgt/careerpilot-ai",
+    image: careerAutopilot,
+    alt: "CareerAutopilot resume and interview preparation preview",
+  },
+  {
+    title: "QuoteFlow",
+    category: "QUOTATION MANAGEMENT",
+    description:
+      "Professional quotation and invoice management app for Indian freelancers and businesses.",
+    href: "https://github.com/aksbhgt/quoteflow",
+    image: quoteFlow,
+    alt: "QuoteFlow quotation and invoice management preview",
+  },
+];
+
+function isSuccessfulSubmission(value: unknown): value is { success: true } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "success" in value &&
+    value.success === true
+  );
+}
+
+function App() {
+  const [activeImage, setActiveImage] = useState<LightboxImage | null>(null);
+  const [formMessage, setFormMessage] = useState("");
+  const [formError, setFormError] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+
+  useEffect(() => {
+    const navbar = document.getElementById("navbar");
+    const onScroll = () => navbar?.classList.toggle("scrolled", window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const reveals = document.querySelectorAll<HTMLElement>(".reveal");
+    const pendingTimers = new Set<number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const element = entry.target as HTMLElement;
+          const delay = Number.parseInt(element.dataset.delay ?? "0", 10) || 0;
+          const timer = window.setTimeout(() => {
+            element.classList.add("in");
+            pendingTimers.delete(timer);
+          }, delay);
+          pendingTimers.add(timer);
+          observer.unobserve(element);
+        });
+      },
+      { rootMargin: "-60px" },
+    );
+
+    reveals.forEach((element) => observer.observe(element));
+
+    return () => {
+      observer.disconnect();
+      pendingTimers.forEach(window.clearTimeout);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!activeImage) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveImage(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeImage]);
+
+  async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+
+    setFormError(false);
+    if (!name) {
+      setFormMessage("Name required");
+      setFormError(true);
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFormMessage("Invalid email");
+      setFormError(true);
+      return;
+    }
+    if (!message) {
+      setFormMessage("Message required");
+      setFormError(true);
+      return;
+    }
+
+    formData.set("name", name);
+    formData.set("email", email);
+    formData.set("message", message);
+    setFormMessage("Sending message...");
+    setIsSending(true);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      if (!response.ok) throw new Error("Contact form request failed");
+
+      const result: unknown = await response.json();
+      if (isSuccessfulSubmission(result)) {
+        setFormMessage("Message sent successfully!");
+        form.reset();
+      } else {
+        setFormMessage("Could not send message. Please try again.");
+        setFormError(true);
+      }
+    } catch {
+      setFormMessage("Something went wrong. Please try again.");
+      setFormError(true);
+    } finally {
+      setIsSending(false);
+    }
+  }
+
+  return (
+    <>
+      <header id="navbar">
+        <nav className="container-tight nav" aria-label="Main navigation">
+          <a href="#home" className="brand">
+            Akash<span className="muted">.</span>
+          </a>
+          <ul className="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+          </ul>
+          <a href="#contact" className="btn btn-primary btn-pill">
+            Let&apos;s Talk <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home" className="hero">
+          <div className="container-tight">
+            <div className="hero-top">
+              <div className="status">
+                <span className="dot" aria-hidden="true">
+                  <span className="ping" />
+                  <span className="pulse" />
+                </span>
+                Available for opportunities
+              </div>
+              <div className="loc">Siliguri, India · BCA &apos;29</div>
+            </div>
+
+            <div className="hero-stage">
+              <h1 className="hero-title reveal">
+                <span className="outline">AKASH</span>
+                <span className="display-italic">Bhagat</span>
+              </h1>
+              <div className="portrait-wrap reveal" data-delay="200">
+                <div className="portrait">
+                  <img
+                    src={portrait}
+                    alt="Portrait of Akash Bhagat"
+                    width="1024"
+                    height="1280"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="hero-grid">
+              <div className="reveal" data-delay="400">
+                <p className="eyebrow">Aspiring</p>
+                <h2 className="h2">
+                  Developer <span className="display-italic">&amp;</span> Designer
+                </h2>
+                <p className="muted small mt-4 maxw-xs">
+                  Second-year BCA student crafting clean, thoughtful digital
+                  experiences with code and curiosity.
+                </p>
+                <div className="cta-row">
+                  <a href="#about" className="btn btn-primary btn-pill">About me</a>
+                  <a href="#contact" className="btn btn-ghost btn-pill">Contact</a>
+                </div>
+              </div>
+              <div aria-hidden="true" />
+              <div className="socials reveal" data-delay="500">
+                {socialLinks.map((link) => (
+                  <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+                    <span className="muted" aria-hidden="true">↗</span>
+                    <span className="strong">{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section">
+          <div className="container-tight">
+            <SectionLabel number="01" title="About" />
+            <div className="about-grid mt-12">
+              <div className="reveal">
+                <h3 className="h3">
+                  A Second-year <span className="display-italic">BCA student</span>{" "}
+                  passionate about building <span className="display-italic">simple,</span>{" "}
+                  useful things on the web.
+                </h3>
+                <div className="prose muted mt-8">
+                  <p>
+                    I&apos;m a second-year BCA student at Inspiria Knowledge
+                    Campus, Siliguri, focused on turning ideas into working web
+                    interfaces and practical software applications—including
+                    mobile apps, quotation workflows, and AI-assisted tools.
+                  </p>
+                  <p>
+                    I learn best by building end to end, writing clean frontend
+                    code, experimenting with UI/UX details, and iterating
+                    quickly with modern developer tools as I grow toward
+                    full-stack and app development.
+                  </p>
+                </div>
+              </div>
+              <div className="stats reveal">
+                <StatCard title="BCA Student" detail="Year 2 of 4" />
+                <StatCard title="Fresher" detail="Open to internships" />
+                <StatCard
+                  title="Tech Enthusiast"
+                  detail="Always exploring"
+                  image={techEnthusiast}
+                  alt="Akash working on a development project"
+                />
+                <StatCard title="Creative Thinker" detail="Design + Code" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="education" className="section bg-secondary">
+          <div className="container-tight">
+            <SectionLabel number="02" title="Education" />
+            <h3 className="h3 mt-8 maxw-2xl">
+              A foundation built <span className="display-italic">step by step.</span>
+            </h3>
+            <div className="timeline mt-14">
+              <div className="timeline-line" />
+              <TimelineItem
+                date="2025 — 2029"
+                title="Inspiria Knowledge Campus"
+                qualification="Bachelor of Computer Applications (BCA)"
+                location="Siliguri"
+                side="right"
+              />
+              <TimelineItem
+                date="Class 12"
+                title="D.A.V. School"
+                qualification="Senior Secondary · CBSE"
+                location="Siliguri"
+                side="left"
+              />
+              <TimelineItem
+                date="Class 10"
+                title="St. Alphonsa School"
+                qualification="Secondary · ICSE"
+                side="right"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="certifications" className="section">
+          <div className="container-tight">
+            <SectionLabel number="03" title="Certifications" />
+            <div className="section-heading reveal mt-8">
+              <h2 className="h3 maxw-2xl">
+                Learning beyond the <span className="display-italic">classroom.</span>
+              </h2>
+              <p className="muted small maxw-sm mt-4">
+                A few certifications and learning milestones from my journey so far.
+              </p>
+            </div>
+            <div className="certifications-grid mt-14">
+              {certificates.map((certificate) => (
+                <button
+                  className="certificate-card reveal"
+                  key={certificate.title}
+                  type="button"
+                  onClick={() =>
+                    setActiveImage({ src: certificate.image, alt: certificate.alt })
+                  }
+                  aria-label={`View ${certificate.title} certificate`}
+                >
+                  <span className="certificate-image">
+                    <img
+                      src={certificate.image}
+                      alt={certificate.alt}
+                      className="certificate-img"
+                    />
+                  </span>
+                  <span className="certificate-info">
+                    <span className="strong">{certificate.title}</span>
+                    <span className="muted xs mt-1">{certificate.issuer}</span>
+                    <span className="certificate-note">{certificate.note}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="section">
+          <div className="container-tight">
+            <SectionLabel number="04" title="Skills" />
+            <div className="row-between mt-8">
+              <h3 className="h3 maxw-2xl">
+                Tools <span className="display-italic">&amp;</span> abilities I&apos;m shaping.
+              </h3>
+              <p className="muted small maxw-sm">
+                A growing toolkit. I&apos;m focused on the fundamentals first —
+                clean code, clear thinking, careful design.
+              </p>
+            </div>
+            <div className="skills-grid mt-14">
+              {skillGroups.map((group, index) => (
+                <article className="skill-card reveal" key={group.heading}>
+                  <div className="skill-head">
+                    <span className="eyebrow">{group.heading}</span>
+                    <span className="muted xs">0{index + 1}</span>
+                  </div>
+                  <ul className="skill-list">
+                    {group.skills.map((skill) => (
+                      <li key={skill}>
+                        {skill} <span className="muted xs" aria-hidden="true">→</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="section bg-secondary">
+          <div className="container-tight">
+            <SectionLabel number="05" title="Services" />
+            <div className="row-between mt-8">
+              <h3 className="h3 maxw-2xl">
+                How I can <span className="display-italic">help.</span>
+              </h3>
+              <p className="muted small maxw-sm">
+                Open to internships, collaborations and learning opportunities — small projects welcome.
+              </p>
+            </div>
+            <div className="services-list mt-14">
+              {services.map((service, index) => (
+                <a className="service-row reveal" href="#contact" key={service.title}>
+                  <span className="s-n">0{index + 1}</span>
+                  <span className="s-t">{service.title}</span>
+                  <span className="s-d muted small">{service.description}</span>
+                  <span className="s-a" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="section">
+          <div className="container-tight">
+            <SectionLabel number="06" title="Projects" />
+            <div className="row-between mt-8">
+              <h3 className="h3 maxw-2xl">
+                Selected work <span className="display-italic">&amp;</span>{" "}
+                <span className="display-italic">experiments.</span>
+              </h3>
+              <p className="muted small maxw-sm">
+                A collection of projects, experiments and ideas I&apos;m building as I learn.
+              </p>
+            </div>
+            <div className="projects-grid mt-14">
+              {projects.map((project) => (
+                <article className="project-card reveal" key={project.title}>
+                  {project.image ? (
+                    <button
+                      className="project-art project-image-button"
+                      type="button"
+                      onClick={() =>
+                        setActiveImage({ src: project.image!, alt: project.alt })
+                      }
+                      aria-label={`Open ${project.title} preview`}
+                    >
+                      <img
+                        className="project-img"
+                        src={project.image}
+                        alt={project.alt}
+                        width="1280"
+                        height="960"
+                        loading="lazy"
+                      />
+                    </button>
+                  ) : (
+                    <div className="project-art project-placeholder" aria-hidden="true">
+                      <span className="project-placeholder-mark">P</span>
+                      <span>Prism Launcher</span>
+                    </div>
+                  )}
+                  <div className="pc-inner">
+                    <span className="eyebrow">{project.category}</span>
+                    <h4 className="project-title">{project.title}</h4>
+                    <p className="project-description">{project.description}</p>
+                    <div className="project-links">
+                      <a
+                        className="project-link"
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.title} on GitHub (opens in a new tab)`}
+                      >
+                        GitHub <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="muted small text-center mt-10">
+              Currently building projects and improving technical skills.
+            </p>
+          </div>
+        </section>
+
+        <section id="contact" className="section bg-secondary">
+          <div className="container-tight">
+            <SectionLabel number="07" title="Contact" />
+            <div className="contact-grid mt-10">
+              <div className="reveal">
+                <h3 className="h2-lg">
+                  Let&apos;s build <span className="display-italic">something.</span>
+                </h3>
+                <p className="muted mt-6 maxw-md">
+                  Have a project, internship or idea to share? I&apos;d love to hear about it.
+                </p>
+                <a href="mailto:aksbhgt@gmail.com" className="email-link">
+                  aksbhgt@gmail.com
+                </a>
+                <div className="pills mt-10">
+                  {socialLinks.map((link) => (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pill"
+                      key={link.label}
+                    >
+                      {link.label} · ↗
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <form className="contact-card reveal" noValidate onSubmit={handleContactSubmit}>
+                <input
+                  type="hidden"
+                  name="access_key"
+                  value="f52f34d3-bdbc-45f5-ab3d-26e20124e9d0"
+                />
+                <input
+                  type="hidden"
+                  name="subject"
+                  value="New message from Akash Portfolio"
+                />
+                <input type="hidden" name="from_name" value="Akash Portfolio" />
+                <div className="field">
+                  <label htmlFor="contact-name">Name</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    placeholder="Your name"
+                    maxLength={100}
+                    autoComplete="name"
+                    required
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    maxLength={255}
+                    autoComplete="email"
+                    required
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={5}
+                    maxLength={1000}
+                    placeholder="Tell me a little about it…"
+                    required
+                  />
+                </div>
+                <p
+                  className={`form-msg${formError ? " err" : ""}`}
+                  aria-live="polite"
+                  role="status"
+                >
+                  {formMessage}
+                </p>
+                <button
+                  type="submit"
+                  className="btn btn-primary btn-pill btn-block"
+                  disabled={isSending}
+                >
+                  {isSending ? "Sending..." : "Send message ↗"}
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container-tight footer-inner">
+          <div>© 2026 Akash Bhagat</div>
+          <div className="display-italic">
+            Designed with simplicity and passion for technology.
+          </div>
+          <nav className="footer-nav" aria-label="Footer navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </footer>
+
+      <div
+        className={`cert-lightbox${activeImage ? " open" : ""}`}
+        aria-hidden={!activeImage}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Image preview"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setActiveImage(null);
+        }}
+      >
+        {activeImage && (
+          <>
+            <button
+              className="cert-close"
+              type="button"
+              aria-label="Close image preview"
+              autoFocus
+              onClick={() => setActiveImage(null)}
+            >
+              ×
+            </button>
+            <img src={activeImage.src} alt={activeImage.alt} />
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
+function SectionLabel({ number, title }: { number: string; title: string }) {
+  return (
+    <div className="section-label">
+      <span>{number}</span>
+      <span className="line" />
+      <span>{title}</span>
+    </div>
+  );
+}
+
+function StatCard({
+  title,
+  detail,
+  image,
+  alt = "",
+}: {
+  title: string;
+  detail: string;
+  image?: string;
+  alt?: string;
+}) {
+  return (
+    <div className="stat-card">
+      <div className="stat-image">
+        {image && <img className="stat-img" src={image} alt={alt} />}
+      </div>
+      <div className="strong small">{title}</div>
+      <div className="muted xs mt-1">{detail}</div>
+    </div>
+  );
+}
+
+function TimelineItem({
+  date,
+  title,
+  qualification,
+  location,
+  side,
+}: {
+  date: string;
+  title: string;
+  qualification: string;
+  location?: string;
+  side: "left" | "right";
+}) {
+  return (
+    <div className="timeline-item reveal">
+      <div className="dot-marker" />
+      <div className={`ti-content ti-${side}`}>
+        <div className="eyebrow">{date}</div>
+        <div className="ti-title">{title}</div>
+        <div className="muted small">{qualification}</div>
+        {location && <div className="muted xs mt-1">{location}</div>}
+      </div>
+    </div>
+  );
+}
+
+export default App;
