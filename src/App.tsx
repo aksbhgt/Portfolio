@@ -105,13 +105,14 @@ const services = [
 
 const projects = [
   {
-    title: "CareerAutopilot",
+    title: "CareerPilot AI",
     category: "CAREER PREPARATION",
     description:
       "AI-powered resume analyzer, resume improver and interview preparation platform for Indian students and freshers.",
     href: "https://github.com/aksbhgt/careerpilot-ai",
+    website: "https://www.careerpilot-ai.tech",
     image: careerAutopilot,
-    alt: "CareerAutopilot resume and interview preparation preview",
+    alt: "CareerPilot AI resume and interview preparation preview",
   },
   {
     title: "QuoteFlow",
@@ -119,6 +120,7 @@ const projects = [
     description:
       "Professional quotation and invoice management app for Indian freelancers and businesses.",
     href: "https://github.com/aksbhgt/quoteflow",
+    website: null,
     image: quoteFlow,
     alt: "QuoteFlow quotation and invoice management preview",
   },
@@ -559,6 +561,17 @@ function App() {
                       >
                         GitHub <span aria-hidden="true">↗</span>
                       </a>
+                      {project.website && (
+                        <a
+                          className="project-link"
+                          href={project.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${project.title} website (opens in a new tab)`}
+                        >
+                          Website <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
                     </div>
                   </div>
                 </article>
