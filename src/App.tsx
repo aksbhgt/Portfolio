@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import portrait from "../assets/akash-portrait.jpg";
+import bcaStudentCard from "../assets/bca-student-card.png";
 import careerAutopilot from "../assets/career-autopilot.webp";
 import certificate1 from "../assets/certificate-1.jpg";
 import certificate2 from "../assets/certificate-2.jpg";
@@ -356,7 +357,12 @@ function App() {
                 </div>
               </div>
               <div className="stats reveal">
-                <StatCard title="BCA Student" detail="Year 2 of 4" />
+                <StatCard
+                  title="BCA Student"
+                  detail="Year 2 of 4"
+                  image={bcaStudentCard}
+                  alt="Student coding illustration with laptop"
+                />
                 <StatCard
                   title="Fresher"
                   detail="Open to internships"
