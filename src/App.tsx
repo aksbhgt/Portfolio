@@ -105,15 +105,6 @@ const services = [
 
 const projects = [
   {
-    title: "Prism Launcher",
-    category: "ANDROID LAUNCHER",
-    description:
-      "A fast, customizable, offline-first Android launcher.",
-    href: "https://github.com/aksbhgt/prism-launcher",
-    image: null,
-    alt: "Prism Launcher interface preview",
-  },
-  {
     title: "CareerAutopilot",
     category: "CAREER PREPARATION",
     description:
