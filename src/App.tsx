@@ -5,6 +5,7 @@ import careerAutopilot from "../assets/career-autopilot.webp";
 import certificate1 from "../assets/certificate-1.jpg";
 import certificate2 from "../assets/certificate-2.jpg";
 import certificate3 from "../assets/certificate-3.jpg";
+import creativeThinkerCard from "../assets/creative-thinker-card.png";
 import fresherCard from "../assets/fresher-card.png";
 import quoteFlow from "../assets/quoteflow.webp";
 import techEnthusiast from "../assets/tech-enthusiast.png";
@@ -375,7 +376,12 @@ function App() {
                   image={techEnthusiast}
                   alt="Akash working on a development project"
                 />
-                <StatCard title="Creative Thinker" detail="Design + Code" />
+                <StatCard
+                  title="Creative Thinker"
+                  detail="Design + Code"
+                  image={creativeThinkerCard}
+                  alt="Developer with laptop and creative ideas illustration"
+                />
               </div>
             </div>
           </div>
