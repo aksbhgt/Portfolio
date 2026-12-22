@@ -256,9 +256,6 @@ function App() {
     <>
       <header id="navbar">
         <nav className="container-tight nav" aria-label="Main navigation">
-          <a href="#home" className="brand">
-            Akash<span className="muted">.</span>
-          </a>
           <ul className="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#education">Education</a></li>
