@@ -4,6 +4,7 @@ import careerAutopilot from "../assets/career-autopilot.webp";
 import certificate1 from "../assets/certificate-1.jpg";
 import certificate2 from "../assets/certificate-2.jpg";
 import certificate3 from "../assets/certificate-3.jpg";
+import fresherCard from "../assets/fresher-card.png";
 import quoteFlow from "../assets/quoteflow.webp";
 import techEnthusiast from "../assets/tech-enthusiast.png";
 
@@ -356,7 +357,12 @@ function App() {
               </div>
               <div className="stats reveal">
                 <StatCard title="BCA Student" detail="Year 2 of 4" />
-                <StatCard title="Fresher" detail="Open to internships" />
+                <StatCard
+                  title="Fresher"
+                  detail="Open to internships"
+                  image={fresherCard}
+                  alt="Developer workspace illustration with laptop and code"
+                />
                 <StatCard
                   title="Tech Enthusiast"
                   detail="Always exploring"
