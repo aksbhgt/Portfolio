@@ -174,13 +174,13 @@ img { display: block; max-width: 100%; }
 @media (min-width: 640px) { .loc { display: block; } }
 
 .hero-stage { position: relative; }
-.hero-title { font-size: 18vw; line-height: .95; font-weight: 600; letter-spacing: -0.04em; text-align: center; }
+.hero-title { position: relative; top: -80px; left: 0; z-index: 0; font-size: 18vw; line-height: .95; font-weight: 600; letter-spacing: -0.04em; text-align: center; }
 @media (min-width: 640px) { .hero-title { font-size: 14vw; } }
 @media (min-width: 768px) { .hero-title { font-size: 11vw; } }
-.hero-title .outline { -webkit-text-stroke: 1.5px currentColor; color: transparent; }
-.hero-title .display-italic { font-weight: 400; position: relative; top: -50px; }
+.hero-title .outline { display: block; -webkit-text-stroke: 1.5px var(--foreground); color: transparent; }
+.hero-title .display-italic { display: block; position: relative; font-weight: 400; }
 
-.portrait-wrap { position: relative; margin-top: -6vw; display: flex; justify-content: center; }
+.portrait-wrap { position: relative; z-index: 1; margin-top: -6vw; display: flex; justify-content: center; }
 @media (min-width: 768px) { .portrait-wrap { margin-top: -5vw; } }
 .portrait {
   position: relative;
