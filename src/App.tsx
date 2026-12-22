@@ -5,6 +5,8 @@ import careerAutopilot from "../assets/career-autopilot.webp";
 import certificate1 from "../assets/certificate-1.jpg";
 import certificate2 from "../assets/certificate-2.jpg";
 import certificate3 from "../assets/certificate-3.jpg";
+import certificate4 from "../assets/certificate-4.png";
+import certificate5 from "../assets/certificate-5.jpg";
 import creativeThinkerCard from "../assets/creative-thinker-card.png";
 import fresherCard from "../assets/fresher-card.png";
 import quoteFlow from "../assets/quoteflow.webp";
@@ -43,7 +45,23 @@ const certificates = [
     issuer: "GitKraken · 2026",
     note: "Completed the GitKraken Learn AI for Software Development course, gaining practical insights into AI-assisted software development workflows and modern development practices.",
   },
+  {
+    image: certificate4,
+    alt: "APJ-RAISE Research Foundations completion certificate",
+    title: "Research Foundations",
+    issuer: "APJ-RAISE · 2026",
+    note: "Completed the APJ-RAISE self-paced Research Foundations course, including a hands-on research proposal reviewed and approved, finishing with a final test score of 90%.",
+  },
+  {
+    image: certificate5,
+    alt: "be10x AI Tools Workshop completion certificate",
+    title: "AI Tools & Claude Workshop",
+    issuer: "be10x · 2026",
+    note: "Completed the be10x AI Tools & Claude Workshop, learning to create presentations with AI in under 5 minutes, analyze data in under 30 minutes, and code and debug using AI in under 10 minutes.",
+  },
 ];
+
+const CERTIFICATES_PER_PAGE = 3;
 
 const skillGroups = [
   {
@@ -140,6 +158,12 @@ function App() {
   const [formMessage, setFormMessage] = useState("");
   const [formError, setFormError] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  const [certPage, setCertPage] = useState(0);
+  const certPageCount = Math.ceil(certificates.length / CERTIFICATES_PER_PAGE);
+  const visibleCertificates = certificates.slice(
+    certPage * CERTIFICATES_PER_PAGE,
+    certPage * CERTIFICATES_PER_PAGE + CERTIFICATES_PER_PAGE,
+  );
 
   useEffect(() => {
     const navbar = document.getElementById("navbar");
@@ -423,31 +447,55 @@ function App() {
                 A few certifications and learning milestones from my journey so far.
               </p>
             </div>
-            <div className="certifications-grid mt-14">
-              {certificates.map((certificate) => (
-                <button
-                  className="certificate-card reveal"
-                  key={certificate.title}
-                  type="button"
-                  onClick={() =>
-                    setActiveImage({ src: certificate.image, alt: certificate.alt })
-                  }
-                  aria-label={`View ${certificate.title} certificate`}
-                >
-                  <span className="certificate-image">
-                    <img
-                      src={certificate.image}
-                      alt={certificate.alt}
-                      className="certificate-img"
-                    />
-                  </span>
-                  <span className="certificate-info">
-                    <span className="strong">{certificate.title}</span>
-                    <span className="muted xs mt-1">{certificate.issuer}</span>
-                    <span className="certificate-note">{certificate.note}</span>
-                  </span>
-                </button>
-              ))}
+            <div className="cert-carousel reveal mt-14">
+              <button
+                type="button"
+                className={`cert-nav cert-nav-prev${certPage === 0 ? " is-hidden" : ""}`}
+                onClick={() => setCertPage((page) => Math.max(0, page - 1))}
+                disabled={certPage === 0}
+                aria-label="Show previous certificates"
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <div className="certifications-grid">
+                {visibleCertificates.map((certificate) => (
+                  <button
+                    className="certificate-card"
+                    key={certificate.title}
+                    type="button"
+                    onClick={() =>
+                      setActiveImage({ src: certificate.image, alt: certificate.alt })
+                    }
+                    aria-label={`View ${certificate.title} certificate`}
+                  >
+                    <span className="certificate-image">
+                      <img
+                        src={certificate.image}
+                        alt={certificate.alt}
+                        className="certificate-img"
+                      />
+                    </span>
+                    <span className="certificate-info">
+                      <span className="strong">{certificate.title}</span>
+                      <span className="muted xs mt-1">{certificate.issuer}</span>
+                      <span className="certificate-note">{certificate.note}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className={`cert-nav cert-nav-next${
+                  certPage === certPageCount - 1 ? " is-hidden" : ""
+                }`}
+                onClick={() =>
+                  setCertPage((page) => Math.min(certPageCount - 1, page + 1))
+                }
+                disabled={certPage === certPageCount - 1}
+                aria-label="Show more certificates"
+              >
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
           </div>
         </section>

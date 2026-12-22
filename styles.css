@@ -292,6 +292,36 @@ img { display: block; max-width: 100%; }
 @media (min-width: 640px) { .certifications-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .certifications-grid { grid-template-columns: repeat(3, 1fr); } }
 
+.cert-carousel { display: flex; align-items: center; gap: 16px; }
+.cert-carousel .certifications-grid { flex: 1; min-width: 0; }
+
+.cert-nav {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.cert-nav:hover { background: var(--muted); border-color: #c9c4ba; transform: translateY(-2px); }
+.cert-nav:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+.cert-nav.is-hidden { visibility: hidden; pointer-events: none; }
+
+@media (max-width: 639px) {
+  .cert-carousel { flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .cert-carousel .certifications-grid { flex: 1 0 100%; }
+  .cert-nav.is-hidden { display: none; }
+}
+
 .certificate-card {
   display: flex;
   flex-direction: column;
