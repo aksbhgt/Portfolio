@@ -18,7 +18,6 @@ type LightboxImage = {
 };
 
 const socialLinks = [
-  { label: "Instagram", href: "https://www.instagram.com/akash.bhagatt/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/akash-bhagat10/" },
   { label: "GitHub", href: "https://github.com/aksbhgt" },
 ];
