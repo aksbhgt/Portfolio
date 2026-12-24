@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import portrait from "../assets/akash-portrait.jpg";
 import bcaStudentCard from "../assets/bca-student-card.png";
+import cafeFinder from "../assets/cafe-finder.png";
 import careerAutopilot from "../assets/career-autopilot.webp";
 import certificate1 from "../assets/certificate-1.jpg";
 import certificate2 from "../assets/certificate-2.jpg";
@@ -140,6 +141,16 @@ const projects = [
     website: null,
     image: quoteFlow,
     alt: "QuoteFlow quotation and invoice management preview",
+  },
+  {
+    title: "Cafe Finder",
+    category: "CAFE DISCOVERY",
+    description:
+      "Discover cafés by location and vibe — from cozy quiet corners and plant-filled spots to work-friendly tables.",
+    href: "https://github.com/aksbhgt/cafe-finder.git",
+    website: "https://cafe-finder.pages.dev/",
+    image: cafeFinder,
+    alt: "Cafe Finder homepage with café search and vibe tags preview",
   },
 ];
 
