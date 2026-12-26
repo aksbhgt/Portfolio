@@ -600,7 +600,7 @@ function App() {
             <div className="cert-carousel projects-carousel reveal mt-14">
               <div className="projects-grid">
                 {visibleProjects.map((project) => (
-                  <article className="project-card reveal" key={project.title}>
+                  <article className="project-card" key={project.title}>
                     {project.image ? (
                       <button
                         className="project-art project-image-button"
