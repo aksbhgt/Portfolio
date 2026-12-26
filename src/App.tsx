@@ -191,6 +191,8 @@ function App() {
     certPage * CERTIFICATES_PER_PAGE + CERTIFICATES_PER_PAGE,
   );
   const [projectView, setProjectView] = useState<"default" | "next">("default");
+  const visibleProjects =
+    projectView === "default" ? projects.slice(0, 3) : projects.slice(3);
 
   useEffect(() => {
     const navbar = document.getElementById("navbar");
@@ -596,90 +598,80 @@ function App() {
               </p>
             </div>
             <div className="cert-carousel projects-carousel reveal mt-14">
-              {projectView === "default" ? (
-                <div className="projects-grid">
-                  {projects.map((project) => (
-                    <article className="project-card reveal" key={project.title}>
-                      {project.image ? (
-                        <button
-                          className="project-art project-image-button"
-                          type="button"
-                          onClick={() =>
-                            setActiveImage({ src: project.image!, alt: project.alt })
-                          }
-                          aria-label={`Open ${project.title} preview`}
-                        >
-                          <img
-                            className="project-img"
-                            src={project.image}
-                            alt={project.alt}
-                            width="1280"
-                            height="960"
-                            loading="lazy"
-                          />
-                        </button>
-                      ) : (
-                        <div className="project-art project-placeholder" aria-hidden="true">
-                          <span className="project-placeholder-mark">P</span>
-                          <span>Prism Launcher</span>
-                        </div>
-                      )}
-                      <div className="pc-inner">
-                        <span className="eyebrow">{project.category}</span>
-                        <h4 className="project-title">{project.title}</h4>
-                        <p className="project-description">{project.description}</p>
-                        <div className="project-links">
-                          {project.links ? (
-                            project.links.map((link) => (
-                              <a
-                                className="project-link"
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`View ${project.title} ${link.label} (opens in a new tab)`}
-                                key={link.href}
-                              >
-                                {link.label} <span aria-hidden="true">↗</span>
-                              </a>
-                            ))
-                          ) : (
-                            <>
-                              <a
-                                className="project-link"
-                                href={project.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`View ${project.title} on GitHub (opens in a new tab)`}
-                              >
-                                GitHub <span aria-hidden="true">↗</span>
-                              </a>
-                              {project.website && (
-                                <a
-                                  className="project-link"
-                                  href={project.website}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  aria-label={`Visit ${project.title} website (opens in a new tab)`}
-                                >
-                                  Website <span aria-hidden="true">↗</span>
-                                </a>
-                              )}
-                            </>
-                          )}
-                        </div>
+              <div className="projects-grid">
+                {visibleProjects.map((project) => (
+                  <article className="project-card reveal" key={project.title}>
+                    {project.image ? (
+                      <button
+                        className="project-art project-image-button"
+                        type="button"
+                        onClick={() =>
+                          setActiveImage({ src: project.image!, alt: project.alt })
+                        }
+                        aria-label={`Open ${project.title} preview`}
+                      >
+                        <img
+                          className="project-img"
+                          src={project.image}
+                          alt={project.alt}
+                          width="1280"
+                          height="960"
+                          loading="lazy"
+                        />
+                      </button>
+                    ) : (
+                      <div className="project-art project-placeholder" aria-hidden="true">
+                        <span className="project-placeholder-mark">P</span>
+                        <span>Prism Launcher</span>
                       </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <div className="projects-next-panel" aria-live="polite">
-                  <span className="eyebrow">MORE PROJECTS</span>
-                  <h4 className="project-title">More projects coming soon.</h4>
-                  <p className="project-description">
-                    I&apos;m building and shipping more work — check back for new projects and experiments.
-                  </p>
-                </div>
-              )}
+                    )}
+                    <div className="pc-inner">
+                      <span className="eyebrow">{project.category}</span>
+                      <h4 className="project-title">{project.title}</h4>
+                      <p className="project-description">{project.description}</p>
+                      <div className="project-links">
+                        {project.links ? (
+                          project.links.map((link) => (
+                            <a
+                              className="project-link"
+                              href={link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`View ${project.title} ${link.label} (opens in a new tab)`}
+                              key={link.href}
+                            >
+                              {link.label} <span aria-hidden="true">↗</span>
+                            </a>
+                          ))
+                        ) : (
+                          <>
+                            <a
+                              className="project-link"
+                              href={project.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`View ${project.title} on GitHub (opens in a new tab)`}
+                            >
+                              GitHub <span aria-hidden="true">↗</span>
+                            </a>
+                            {project.website && (
+                              <a
+                                className="project-link"
+                                href={project.website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Visit ${project.title} website (opens in a new tab)`}
+                              >
+                                Website <span aria-hidden="true">↗</span>
+                              </a>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
               <button
                 type="button"
                 className="cert-nav cert-nav-next"
