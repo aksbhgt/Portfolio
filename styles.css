@@ -322,6 +322,21 @@ img { display: block; max-width: 100%; }
   .cert-nav.is-hidden { display: none; }
 }
 
+.fixed-arrow-carousel { position: relative; }
+@media (min-width: 640px) {
+  .fixed-arrow-carousel { display: block; }
+  .fixed-arrow-carousel .cert-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .fixed-arrow-carousel .cert-nav-next { right: -60px; }
+  .fixed-arrow-carousel .cert-nav:hover { transform: translateY(calc(-50% - 2px)); }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .fixed-arrow-carousel .cert-nav-next { right: -12px; }
+}
+
 .certificate-card {
   display: flex;
   flex-direction: column;
@@ -458,20 +473,6 @@ img { display: block; max-width: 100%; }
 }
 @media (min-width: 1024px) {
   .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.projects-carousel { position: relative; }
-@media (min-width: 640px) {
-  .projects-carousel { display: block; }
-  .projects-carousel .cert-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-  .projects-carousel .cert-nav-next { right: -60px; }
-  .projects-carousel .cert-nav:hover { transform: translateY(calc(-50% - 2px)); }
-}
-@media (min-width: 640px) and (max-width: 1279px) {
-  .projects-carousel .cert-nav-next { right: -12px; }
 }
 @media (max-width: 639px) {
   .cert-carousel .projects-grid { flex: 1 0 100%; }

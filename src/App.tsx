@@ -476,16 +476,7 @@ function App() {
                 A few certifications and learning milestones from my journey so far.
               </p>
             </div>
-            <div className="cert-carousel reveal mt-14">
-              <button
-                type="button"
-                className={`cert-nav cert-nav-prev${certPage === 0 ? " is-hidden" : ""}`}
-                onClick={() => setCertPage((page) => Math.max(0, page - 1))}
-                disabled={certPage === 0}
-                aria-label="Show previous certificates"
-              >
-                <span aria-hidden="true">←</span>
-              </button>
+            <div className="cert-carousel fixed-arrow-carousel reveal mt-14">
               <div className="certifications-grid">
                 {visibleCertificates.map((certificate) => (
                   <button
@@ -514,16 +505,21 @@ function App() {
               </div>
               <button
                 type="button"
-                className={`cert-nav cert-nav-next${
-                  certPage === certPageCount - 1 ? " is-hidden" : ""
-                }`}
+                className="cert-nav cert-nav-next"
                 onClick={() =>
-                  setCertPage((page) => Math.min(certPageCount - 1, page + 1))
+                  setCertPage((page) =>
+                    page === certPageCount - 1 ? 0 : page + 1,
+                  )
                 }
-                disabled={certPage === certPageCount - 1}
-                aria-label="Show more certificates"
+                aria-label={
+                  certPage === certPageCount - 1
+                    ? "Show previous certificates"
+                    : "Show more certificates"
+                }
               >
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true">
+                  {certPage === certPageCount - 1 ? "←" : "→"}
+                </span>
               </button>
             </div>
           </div>
@@ -597,7 +593,7 @@ function App() {
                 A collection of projects, experiments and ideas I&apos;m building as I learn.
               </p>
             </div>
-            <div className="cert-carousel projects-carousel reveal mt-14">
+            <div className="cert-carousel fixed-arrow-carousel reveal mt-14">
               <div className="projects-grid">
                 {visibleProjects.map((project) => (
                   <article className="project-card" key={project.title}>
