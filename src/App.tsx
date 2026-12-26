@@ -149,7 +149,7 @@ const projects = [
     description:
       "A local-first shared memory system for AI agents, built with Python, SQLite and MCP, features persistent memory and 14 MCP tools",
     links: [
-      { label: "GitHub Repository", href: "https://github.com/aksbhgt/agent-memory" },
+      { label: "GitHub", href: "https://github.com/aksbhgt/agent-memory" },
       {
         label: "Latest Release",
         href: "https://github.com/aksbhgt/agent-memory/releases/tag/v0.2.0",
