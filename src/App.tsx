@@ -139,7 +139,7 @@ const projects = [
     description:
       "Professional quotation and invoice management app for Indian freelancers and businesses.",
     href: "https://github.com/aksbhgt/quoteflow",
-    website: null,
+    website: "https://www.quotefloww.tech",
     image: quoteFlow,
     alt: "QuoteFlow quotation and invoice management preview",
   },
