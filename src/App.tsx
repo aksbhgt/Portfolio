@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import portrait from "../assets/akash-portrait.jpg";
+import agentMemory from "../assets/agent-memory.jpg";
 import bcaStudentCard from "../assets/bca-student-card.png";
 import cafeFinder from "../assets/cafe-finder.png";
 import careerAutopilot from "../assets/career-autopilot.webp";
@@ -141,6 +142,21 @@ const projects = [
     website: null,
     image: quoteFlow,
     alt: "QuoteFlow quotation and invoice management preview",
+  },
+  {
+    title: "Agent Memory",
+    category: "SHARED AI MEMORY",
+    description:
+      "A local-first shared memory system for AI agents, built with Python, SQLite and MCP, features persistent memory and 14 MCP tools",
+    links: [
+      { label: "GitHub Repository", href: "https://github.com/aksbhgt/agent-memory" },
+      {
+        label: "Latest Release",
+        href: "https://github.com/aksbhgt/agent-memory/releases/tag/v0.2.0",
+      },
+    ],
+    image: agentMemory,
+    alt: "Agent Memory architecture diagram showing AI agents, MCP server, SQLite FTS5 and Obsidian vault",
   },
   {
     title: "Cafe Finder",
@@ -613,25 +629,42 @@ function App() {
                         <h4 className="project-title">{project.title}</h4>
                         <p className="project-description">{project.description}</p>
                         <div className="project-links">
-                          <a
-                            className="project-link"
-                            href={project.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`View ${project.title} on GitHub (opens in a new tab)`}
-                          >
-                            GitHub <span aria-hidden="true">↗</span>
-                          </a>
-                          {project.website && (
-                            <a
-                              className="project-link"
-                              href={project.website}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`Visit ${project.title} website (opens in a new tab)`}
-                            >
-                              Website <span aria-hidden="true">↗</span>
-                            </a>
+                          {project.links ? (
+                            project.links.map((link) => (
+                              <a
+                                className="project-link"
+                                href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`View ${project.title} ${link.label} (opens in a new tab)`}
+                                key={link.href}
+                              >
+                                {link.label} <span aria-hidden="true">↗</span>
+                              </a>
+                            ))
+                          ) : (
+                            <>
+                              <a
+                                className="project-link"
+                                href={project.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`View ${project.title} on GitHub (opens in a new tab)`}
+                              >
+                                GitHub <span aria-hidden="true">↗</span>
+                              </a>
+                              {project.website && (
+                                <a
+                                  className="project-link"
+                                  href={project.website}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={`Visit ${project.title} website (opens in a new tab)`}
+                                >
+                                  Website <span aria-hidden="true">↗</span>
+                                </a>
+                              )}
+                            </>
                           )}
                         </div>
                       </div>
