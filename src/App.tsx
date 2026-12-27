@@ -1,9 +1,7 @@
 import {
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
-  type CSSProperties,
   type FormEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
@@ -347,20 +345,7 @@ function App() {
     to: number;
     direction: "next" | "prev";
   } | null>(null);
-  const [peek, setPeek] = useState(0);
-  const stageRef = useRef<HTMLDivElement>(null);
   const flipTimerRef = useRef<number | null>(null);
-
-  useLayoutEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const update = () =>
-      setPeek(Math.round(stage.getBoundingClientRect().height * 0.2));
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(stage);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(
     () => () => {
@@ -926,11 +911,10 @@ function App() {
             </div>
             <div
               className={`card-stack${flip ? " is-flipping" : ""}${flip?.direction === "prev" ? " flip-prev" : ""}`}
-              style={{ "--peek": `${peek}px` } as CSSProperties}
               onKeyDown={onOthersStackKeyDown}
               aria-busy={Boolean(flip)}
             >
-              <div className="card-stack-stage" ref={stageRef}>
+              <div className="card-stack-stage">
                 {othersCards.map((card, index) => {
                   const isActive = index === activeOthersCard;
                   const isNext = index === (activeOthersCard + 1) % othersCards.length;
@@ -948,11 +932,6 @@ function App() {
                     >
                       <OthersCard
                         data={card}
-                        onCardClick={
-                          isActive && activeOthersCard > 0
-                            ? () => flipOthersCard("prev")
-                            : undefined
-                        }
                         onOpenImage={(shot) =>
                           setActiveImage({ src: shot.src, alt: shot.alt })
                         }
@@ -979,16 +958,21 @@ function App() {
                 )}
                 <button
                   type="button"
-                  className="stack-peek-trigger"
-                  disabled={Boolean(flip) || peek === 0}
+                  className="stack-flip-target stack-flip-right"
+                  disabled={Boolean(flip)}
                   onClick={() => flipOthersCard("next")}
                   aria-label={`Show next card: ${othersCards[(activeOthersCard + 1) % othersCards.length].title}`}
                 >
-                  <span className="stack-peek-pill">
-                    <span aria-hidden="true">↓</span>
-                    {othersCards[(activeOthersCard + 1) % othersCards.length].title}
-                  </span>
+                  <span className="stack-flip-hint" aria-hidden="true">›</span>
                 </button>
+                <button
+                  type="button"
+                  className="stack-flip-target stack-flip-bottom"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  disabled={Boolean(flip)}
+                  onClick={() => flipOthersCard("next")}
+                />
               </div>
             </div>
           </div>
@@ -1134,23 +1118,13 @@ function App() {
 
 function OthersCard({
   data,
-  onCardClick,
   onOpenImage,
 }: {
   data: OthersCardData;
-  onCardClick?: () => void;
   onOpenImage: (shot: GalleryShot) => void;
 }) {
   return (
-    <article
-      className={`internship-card${onCardClick ? " is-flippable" : ""}`}
-      onClick={(event) => {
-        if (!onCardClick) return;
-        const target = event.target as HTMLElement;
-        if (target.closest("a, button, input, textarea")) return;
-        onCardClick();
-      }}
-    >
+    <article className="internship-card">
       <div className="internship-main">
         <span className="eyebrow">{data.eyebrow}</span>
         <h4 className="internship-role">{data.title}</h4>
@@ -1200,6 +1174,7 @@ function OthersCard({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={data.link.ariaLabel}
+          onClick={(event) => event.stopPropagation()}
         >
           {data.link.icon === "github" ? (
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">

@@ -643,16 +643,22 @@ img { display: block; max-width: 100%; }
 
 .card-stack {
   --flip-duration: 850ms;
-  --peek: 0px;
+  --card-width: 83.3333%;
+  --peek-x: 20%;
+  --offset-y: 28px;
   margin-top: 40px;
-  padding-bottom: var(--peek);
+  padding-bottom: var(--offset-y);
   perspective: 2000px;
+}
+@media (max-width: 899px) {
+  .card-stack { --card-width: 89.2857%; --peek-x: 12%; --offset-y: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .card-stack { --flip-duration: 1ms; } }
 .card-stack.is-flipping { pointer-events: none; }
 .card-stack-stage {
   display: grid;
   position: relative;
+  width: var(--card-width);
   perspective: 2000px;
 }
 .card-stack-item {
@@ -662,9 +668,9 @@ img { display: block; max-width: 100%; }
 }
 .card-stack-item > .internship-card,
 .turning-page .internship-card { height: 100%; }
-.card-stack-item.is-active { transform: translateY(0); z-index: 3; }
-.card-stack-item.is-next { transform: translateY(var(--peek)); z-index: 2; }
-.card-stack-item.is-hidden { transform: translateY(var(--peek)) scale(.98); visibility: hidden; z-index: 1; }
+.card-stack-item.is-active { transform: translate(0, 0); z-index: 3; }
+.card-stack-item.is-next { transform: translate(var(--peek-x), var(--offset-y)); z-index: 1; }
+.card-stack-item.is-hidden { transform: translate(var(--peek-x), var(--offset-y)) scale(.98); visibility: hidden; z-index: 1; }
 
 @keyframes pageTurnNext {
   0% { transform: rotateY(0deg); }
@@ -707,40 +713,54 @@ img { display: block; max-width: 100%; }
   animation: pageBackFade var(--flip-duration) ease forwards;
 }
 
-.stack-peek-trigger {
+.stack-flip-target {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% - var(--peek));
-  height: var(--peek);
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  z-index: 2;
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--foreground);
-  font: inherit;
   cursor: pointer;
 }
-.stack-peek-pill {
-  display: inline-flex;
+.stack-flip-right {
+  left: 100%;
+  top: var(--offset-y);
+  width: var(--peek-x);
+  height: 100%;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  justify-content: center;
+}
+.stack-flip-bottom {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: var(--offset-y);
+}
+.stack-flip-hint {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--card);
-  box-shadow: 0 8px 24px rgb(28 29 36 / 10%);
-  font-size: 12px;
-  font-weight: 500;
-  transition: background .2s ease, transform .2s ease;
+  box-shadow: 0 6px 18px rgb(28 29 36 / 12%);
+  color: var(--muted-foreground);
+  font-size: 20px;
+  line-height: 1;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
 }
-.stack-peek-trigger:hover .stack-peek-pill { background: var(--muted); transform: translateY(-2px); }
-.stack-peek-trigger:focus-visible { outline: none; }
-.stack-peek-trigger:focus-visible .stack-peek-pill { outline: 2px solid var(--foreground); outline-offset: 3px; }
-.stack-peek-trigger:disabled { cursor: default; opacity: .7; }
+.stack-flip-right:hover .stack-flip-hint {
+  background: var(--muted);
+  color: var(--foreground);
+  transform: translateX(2px);
+}
+.stack-flip-right:focus-visible { outline: none; }
+.stack-flip-right:focus-visible .stack-flip-hint {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+.stack-flip-target:disabled { cursor: default; opacity: .7; }
 
 .internship-card {
   display: grid;
@@ -789,7 +809,6 @@ img { display: block; max-width: 100%; }
 .internship-link:hover { background: var(--muted); border-color: #c9c4ba; }
 .internship-link:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
 .internship-media { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.internship-card.is-flippable { cursor: pointer; }
 .certificate-placeholder {
   width: 100%;
   aspect-ratio: 16 / 9;
