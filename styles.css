@@ -665,40 +665,37 @@ img { display: block; max-width: 100%; }
 .internship-link svg { width: 16px; height: 16px; flex: 0 0 auto; }
 .internship-link:hover { background: var(--muted); border-color: #c9c4ba; }
 .internship-link:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
-.internship-media { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.internship-media { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .certificate-placeholder {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   border: 1px dashed var(--border);
   border-radius: 1rem;
   background: var(--background);
 }
-.internship-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.internship-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .internship-shot {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: block;
   min-width: 0;
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  text-align: left;
   cursor: zoom-in;
 }
 .internship-shot img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border: 1px solid var(--border);
-  border-radius: .9rem;
+  border-radius: .75rem;
   background: var(--secondary);
   transition: transform .3s ease;
 }
 .internship-shot:hover img { transform: scale(1.02); }
-.internship-shot span { font-size: 12px; color: var(--muted-foreground); }
 
 /* ==========================================================================
    13. Contact

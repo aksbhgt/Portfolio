@@ -14,6 +14,10 @@ import creativeThinkerCard from "../assets/creative-thinker-card.png";
 import fresherCard from "../assets/fresher-card.png";
 import quoteFlow from "../assets/quoteflow.webp";
 import techEnthusiast from "../assets/tech-enthusiast.png";
+import localSkillspringLanding from "../assets/local-skillspring-landing.png";
+import localFormcraftValidation from "../assets/local-formcraft-validation.png";
+import deployedCampusflowDashboard from "../assets/deployed-campusflow-dashboard.png";
+import deployedOpenshelfSearchResults from "../assets/deployed-openshelf-search-results.png";
 
 type LightboxImage = {
   src: string;
@@ -87,24 +91,24 @@ const internshipSkills = [
 
 const internshipGallery = [
   {
-    src: careerAutopilot,
-    alt: "CareerPilot AI resume and interview preparation preview",
-    label: "CareerPilot AI",
+    src: localSkillspringLanding,
+    alt: "SkillSpring landing page screenshot",
+    label: "SkillSpring",
   },
   {
-    src: quoteFlow,
-    alt: "QuoteFlow quotation and invoice management preview",
-    label: "QuoteFlow",
+    src: localFormcraftValidation,
+    alt: "FormCraft form validation screenshot",
+    label: "FormCraft",
   },
   {
-    src: cafeFinder,
-    alt: "Cafe Finder homepage with café search and vibe tags preview",
-    label: "Cafe Finder",
+    src: deployedCampusflowDashboard,
+    alt: "CampusFlow dashboard screenshot",
+    label: "CampusFlow",
   },
   {
-    src: agentMemory,
-    alt: "Agent Memory architecture diagram showing AI agents, MCP server, SQLite FTS5 and Obsidian vault",
-    label: "Agent Memory",
+    src: deployedOpenshelfSearchResults,
+    alt: "OpenShelf search results screenshot",
+    label: "OpenShelf",
   },
 ];
 
@@ -822,11 +826,10 @@ function App() {
                         <img
                           src={shot.src}
                           alt={shot.alt}
-                          width="1280"
-                          height="960"
+                          width="1366"
+                          height="900"
                           loading="lazy"
                         />
-                        <span>{shot.label}</span>
                       </button>
                     ))}
                   </div>
