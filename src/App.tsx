@@ -9,6 +9,7 @@ import certificate2 from "../assets/certificate-2.jpg";
 import certificate3 from "../assets/certificate-3.jpg";
 import certificate4 from "../assets/certificate-4.png";
 import certificate5 from "../assets/certificate-5.jpg";
+import certificate6 from "../assets/certificate-6.png";
 import creativeThinkerCard from "../assets/creative-thinker-card.png";
 import fresherCard from "../assets/fresher-card.png";
 import quoteFlow from "../assets/quoteflow.webp";
@@ -59,6 +60,13 @@ const certificates = [
     title: "AI Tools & Claude Workshop",
     issuer: "be10x · 2026",
     note: "Completed the be10x AI Tools & Claude Workshop, learning to create presentations with AI in under 5 minutes, analyze data in under 30 minutes, and code and debug using AI in under 10 minutes.",
+  },
+  {
+    image: certificate6,
+    alt: "OPSWAT Cybersecurity Fundamentals Associate certificate",
+    title: "Cybersecurity Fundamentals Associate (OCFA)",
+    issuer: "OPSWAT Academy · 2026",
+    note: "Completed the OPSWAT Academy Cybersecurity Fundamentals Associate (OCFA) program, building a foundation in core cybersecurity concepts and earning 1.25 CPE credits.",
   },
 ];
 
