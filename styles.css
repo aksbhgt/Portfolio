@@ -148,6 +148,44 @@ img { display: block; max-width: 100%; }
 .nav-links { display: none; gap: 32px; font-size: 14px; color: var(--muted-foreground); }
 .nav-links a:hover { color: var(--foreground); }
 @media (min-width: 768px) { .nav-links { display: flex; } }
+@media (min-width: 768px) and (max-width: 1023px) { .nav-links { gap: 20px; } }
+
+.nav-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.nav-toggle:hover { background: var(--muted); }
+.nav-toggle:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+@media (min-width: 768px) { .nav-toggle { display: none; } }
+@media (max-width: 767px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 16px;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgb(28 29 36 / 7%);
+    color: var(--foreground);
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-links a { display: block; padding: 10px 0; font-size: 15px; }
+}
 
 /* ==========================================================================
    5. Hero
@@ -577,7 +615,93 @@ img { display: block; max-width: 100%; }
 .project-link:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
 
 /* ==========================================================================
-   12. Contact
+   12. Others
+   ========================================================================== */
+#others { scroll-margin-top: 64px; }
+.internship-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-top: 40px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--card);
+}
+@media (min-width: 900px) {
+  .internship-card { grid-template-columns: 1.15fr 1fr; gap: 40px; padding: 40px; }
+}
+.internship-org { margin-top: 8px; font-size: 15px; font-weight: 600; }
+.internship-role { margin-top: 6px; font-size: 28px; font-weight: 500; line-height: 1.2; }
+@media (min-width: 768px) { .internship-role { font-size: 34px; } }
+.internship-dates {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.internship-dates svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.internship-description {
+  margin-top: 20px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.internship-subhead { margin-top: 24px; }
+.internship-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background .2s ease, border-color .2s ease;
+}
+.internship-link svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.internship-link:hover { background: var(--muted); border-color: #c9c4ba; }
+.internship-link:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+.internship-media { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.certificate-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px dashed var(--border);
+  border-radius: 1rem;
+  background: var(--background);
+}
+.internship-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.internship-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+.internship-shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  background: var(--secondary);
+  transition: transform .3s ease;
+}
+.internship-shot:hover img { transform: scale(1.02); }
+.internship-shot span { font-size: 12px; color: var(--muted-foreground); }
+
+/* ==========================================================================
+   13. Contact
    ========================================================================== */
 .contact-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
 @media (min-width: 768px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
@@ -628,7 +752,7 @@ img { display: block; max-width: 100%; }
 .form-msg.err { color: var(--destructive); }
 
 /* ==========================================================================
-   13. Footer & Global Animations
+   14. Footer & Global Animations
    ========================================================================== */
 .footer { padding: 48px 0; border-top: 1px solid var(--border); }
 .footer-inner {

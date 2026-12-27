@@ -72,6 +72,42 @@ const certificates = [
 
 const CERTIFICATES_PER_PAGE = 3;
 
+const internshipSkills = [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "React",
+  "REST API integration",
+  "responsive design",
+  "Framer Motion",
+  "performance optimization",
+  "accessibility",
+  "Git and GitHub",
+];
+
+const internshipGallery = [
+  {
+    src: careerAutopilot,
+    alt: "CareerPilot AI resume and interview preparation preview",
+    label: "CareerPilot AI",
+  },
+  {
+    src: quoteFlow,
+    alt: "QuoteFlow quotation and invoice management preview",
+    label: "QuoteFlow",
+  },
+  {
+    src: cafeFinder,
+    alt: "Cafe Finder homepage with café search and vibe tags preview",
+    label: "Cafe Finder",
+  },
+  {
+    src: agentMemory,
+    alt: "Agent Memory architecture diagram showing AI agents, MCP server, SQLite FTS5 and Obsidian vault",
+    label: "Agent Memory",
+  },
+];
+
 const skillGroups = [
   {
     heading: "Frontend & Web",
@@ -199,6 +235,7 @@ function App() {
     certPage * CERTIFICATES_PER_PAGE + CERTIFICATES_PER_PAGE,
   );
   const [projectView, setProjectView] = useState<"default" | "next">("default");
+  const [menuOpen, setMenuOpen] = useState(false);
   const visibleProjects =
     projectView === "default" ? projects.slice(0, 3) : projects.slice(3);
 
@@ -313,14 +350,27 @@ function App() {
     <>
       <header id="navbar">
         <nav className="container-tight nav" aria-label="Main navigation">
-          <ul className="nav-links">
+          <ul
+            className={`nav-links${menuOpen ? " is-open" : ""}`}
+            onClick={() => setMenuOpen(false)}
+          >
             <li><a href="#about">About</a></li>
             <li><a href="#education">Education</a></li>
             <li><a href="#certifications">Certifications</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#others">Others</a></li>
           </ul>
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span>
+          </button>
           <a href="#contact" className="btn btn-primary btn-pill">
             Let&apos;s Talk <span aria-hidden="true">↗</span>
           </a>
@@ -697,9 +747,98 @@ function App() {
           </div>
         </section>
 
+        <section id="others" className="section">
+          <div className="container-tight">
+            <SectionLabel number="07" title="Others" />
+            <h3 className="h2-lg mt-6">
+              Internship <span className="display-italic">experience.</span>
+            </h3>
+            <article className="internship-card">
+              <div className="internship-main">
+                <span className="eyebrow">INTERNSHIP</span>
+                <h4 className="internship-role">Front-End Development Intern</h4>
+                <p className="internship-org">Codveda Technologies</p>
+                <p className="internship-dates">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M16 3v4M8 3v4M3 10h18" />
+                  </svg>
+                  27 December 2026 – 27 January 2027
+                </p>
+                <p className="internship-description">
+                  Completed six practical frontend development tasks across three levels as a Front-End Development Intern at Codveda Technologies.
+                </p>
+                <p className="eyebrow internship-subhead">Skills learned</p>
+                <div className="pills">
+                  {internshipSkills.map((skill) => (
+                    <span className="pill" key={skill}>
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  className="internship-link"
+                  href="https://github.com/aksbhgt/codveda-frontend-internship"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Codveda frontend internship repository on GitHub (opens in a new tab)"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.19a11.06 11.06 0 0 1 5.79 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                  </svg>
+                  GitHub Repository <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div className="internship-media">
+                <div>
+                  <p className="eyebrow">Certification</p>
+                  <div
+                    className="certificate-placeholder"
+                    role="img"
+                    aria-label="Certification image placeholder"
+                  />
+                </div>
+                <div>
+                  <p className="eyebrow">Project screenshots</p>
+                  <div className="internship-gallery">
+                    {internshipGallery.map((shot) => (
+                      <button
+                        type="button"
+                        className="internship-shot"
+                        key={shot.label}
+                        onClick={() =>
+                          setActiveImage({ src: shot.src, alt: shot.alt })
+                        }
+                        aria-label={`Open ${shot.label} preview`}
+                      >
+                        <img
+                          src={shot.src}
+                          alt={shot.alt}
+                          width="1280"
+                          height="960"
+                          loading="lazy"
+                        />
+                        <span>{shot.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section id="contact" className="section bg-secondary">
           <div className="container-tight">
-            <SectionLabel number="07" title="Contact" />
+            <SectionLabel number="08" title="Contact" />
             <div className="contact-grid mt-10">
               <div className="reveal">
                 <h3 className="h2-lg">
