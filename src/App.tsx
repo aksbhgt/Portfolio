@@ -1,7 +1,9 @@
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type FormEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
@@ -200,13 +202,13 @@ const othersCards: OthersCardData[] = [
         "View MIT OpenCourseWare 6.858 Computer Systems Security course (opens in a new tab)",
       icon: "external",
     },
-    mediaLabel: "Course lecture",
+    mediaLabel: "Lecture",
     media: {
       src: mitLecture,
       alt: "MIT 6.858 Computer Systems Security lecture slide screenshot",
     },
-    mediaPlaceholderLabel: "Course lecture image",
-    galleryLabel: "Lecture screenshots",
+    mediaPlaceholderLabel: "Lecture image",
+    galleryLabel: "Glimpse",
     gallery: [
       {
         src: mitGallery1,
@@ -370,7 +372,27 @@ function App() {
     to: number;
     direction: "next" | "prev";
   } | null>(null);
+  const [revealY, setRevealY] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
   const flipTimerRef = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const update = () => {
+      const factor =
+        Number.parseFloat(
+          getComputedStyle(stage.closest(".card-stack") as HTMLElement).getPropertyValue(
+            "--reveal-factor",
+          ),
+        ) || 0.2;
+      setRevealY(Math.round(stage.getBoundingClientRect().height * factor));
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(
     () => () => {
@@ -923,23 +945,14 @@ function App() {
               <h3 className="h2-lg">
                 Internship &amp; <span className="display-italic">learning.</span>
               </h3>
-              <button
-                type="button"
-                className="stack-toggle"
-                disabled={Boolean(flip)}
-                onClick={() => flipOthersCard("next")}
-                aria-label={`Flip to ${othersCards[(activeOthersCard + 1) % othersCards.length].title} card`}
-              >
-                <span aria-hidden="true">↻</span>
-                {othersCards[(activeOthersCard + 1) % othersCards.length].title}
-              </button>
             </div>
             <div
               className={`card-stack${flip ? " is-flipping" : ""}${flip?.direction === "prev" ? " flip-prev" : ""}`}
+              style={{ "--reveal-y": `${revealY}px` } as CSSProperties}
               onKeyDown={onOthersStackKeyDown}
               aria-busy={Boolean(flip)}
             >
-              <div className="card-stack-stage">
+              <div className="card-stack-stage" ref={stageRef}>
                 {othersCards.map((card, index) => {
                   const isActive = index === activeOthersCard;
                   const isNext = index === (activeOthersCard + 1) % othersCards.length;
@@ -983,21 +996,21 @@ function App() {
                 )}
                 <button
                   type="button"
-                  className="stack-flip-target stack-flip-right"
+                  className="stack-arrow"
                   disabled={Boolean(flip)}
-                  onClick={() => flipOthersCard("next")}
-                  aria-label={`Show next card: ${othersCards[(activeOthersCard + 1) % othersCards.length].title}`}
+                  onClick={() =>
+                    flipOthersCard(activeOthersCard === 0 ? "next" : "prev")
+                  }
+                  aria-label={
+                    activeOthersCard === 0
+                      ? "Flip to next card: Computer Systems Security"
+                      : "Flip back to previous card: Front-End Development Intern"
+                  }
                 >
-                  <span className="stack-flip-hint" aria-hidden="true">›</span>
+                  <span aria-hidden="true">
+                    {activeOthersCard === 0 ? "→" : "←"}
+                  </span>
                 </button>
-                <button
-                  type="button"
-                  className="stack-flip-target stack-flip-bottom"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  disabled={Boolean(flip)}
-                  onClick={() => flipOthersCard("next")}
-                />
               </div>
             </div>
           </div>
