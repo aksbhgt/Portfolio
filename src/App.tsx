@@ -25,6 +25,10 @@ import localFormcraftValidation from "../assets/local-formcraft-validation.png";
 import deployedCampusflowDashboard from "../assets/deployed-campusflow-dashboard.png";
 import deployedOpenshelfSearchResults from "../assets/deployed-openshelf-search-results.png";
 import mitLecture from "../assets/mit-lecture.png";
+import mitGallery1 from "../assets/mit-gallery-1.png";
+import mitGallery2 from "../assets/mit-gallery-2.png";
+import mitGallery3 from "../assets/mit-gallery-3.png";
+import mitGallery4 from "../assets/mit-gallery-4.png";
 
 type LightboxImage = {
   src: string;
@@ -203,7 +207,28 @@ const othersCards: OthersCardData[] = [
     },
     mediaPlaceholderLabel: "Course lecture image",
     galleryLabel: "Lecture screenshots",
-    gallery: null,
+    gallery: [
+      {
+        src: mitGallery1,
+        alt: "MIT 6.858 course feedback and exam survey screenshot",
+        label: "Course feedback",
+      },
+      {
+        src: mitGallery2,
+        alt: "MIT 6.858 Computer Systems Security lecture slide screenshot",
+        label: "Lecture slide",
+      },
+      {
+        src: mitGallery3,
+        alt: "MIT 6.858 web security lecture slide on content sanitization and templates",
+        label: "Web security",
+      },
+      {
+        src: mitGallery4,
+        alt: "MIT 6.858 lecture slide on sandboxing and privilege misuse",
+        label: "Sandboxing",
+      },
+    ],
   },
 ];
 
