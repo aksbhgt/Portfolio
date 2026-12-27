@@ -1,4 +1,12 @@
-import { useEffect, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import portrait from "../assets/akash-portrait.jpg";
 import agentMemory from "../assets/agent-memory.jpg";
 import bcaStudentCard from "../assets/bca-student-card.png";
@@ -18,6 +26,7 @@ import localSkillspringLanding from "../assets/local-skillspring-landing.png";
 import localFormcraftValidation from "../assets/local-formcraft-validation.png";
 import deployedCampusflowDashboard from "../assets/deployed-campusflow-dashboard.png";
 import deployedOpenshelfSearchResults from "../assets/deployed-openshelf-search-results.png";
+import mitLecture from "../assets/mit-lecture.png";
 
 type LightboxImage = {
   src: string;
@@ -76,39 +85,127 @@ const certificates = [
 
 const CERTIFICATES_PER_PAGE = 3;
 
-const internshipSkills = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "React",
-  "REST API integration",
-  "responsive design",
-  "Framer Motion",
-  "performance optimization",
-  "accessibility",
-  "Git and GitHub",
-];
+type GalleryShot = {
+  src: string;
+  alt: string;
+  label: string;
+};
 
-const internshipGallery = [
+type OthersCardData = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  organization: string;
+  meta: string;
+  metaIcon: "calendar" | "book";
+  description: string;
+  listLabel: string;
+  items: string[];
+  link: {
+    label: string;
+    href: string;
+    ariaLabel: string;
+    icon: "github" | "external";
+  };
+  mediaLabel: string;
+  media: { src: string; alt: string } | null;
+  mediaPlaceholderLabel: string;
+  galleryLabel: string;
+  gallery: GalleryShot[] | null;
+};
+
+const GALLERY_PLACEHOLDER_COUNT = 4;
+
+const othersCards: OthersCardData[] = [
   {
-    src: localSkillspringLanding,
-    alt: "SkillSpring landing page screenshot",
-    label: "SkillSpring",
+    id: "codveda-internship",
+    eyebrow: "INTERNSHIP",
+    title: "Front-End Development Intern",
+    organization: "Codveda Technologies",
+    meta: "27 December 2026 – 27 January 2027",
+    metaIcon: "calendar",
+    description:
+      "Completed six practical frontend development tasks across three levels as a Front-End Development Intern at Codveda Technologies.",
+    listLabel: "Skills learned",
+    items: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "REST API integration",
+      "responsive design",
+      "Framer Motion",
+      "performance optimization",
+      "accessibility",
+      "Git and GitHub",
+    ],
+    link: {
+      label: "GitHub Repository",
+      href: "https://github.com/aksbhgt/codveda-frontend-internship",
+      ariaLabel:
+        "View Codveda frontend internship repository on GitHub (opens in a new tab)",
+      icon: "github",
+    },
+    mediaLabel: "Certification",
+    media: null,
+    mediaPlaceholderLabel: "Certification image placeholder",
+    galleryLabel: "Project screenshots",
+    gallery: [
+      {
+        src: localSkillspringLanding,
+        alt: "SkillSpring landing page screenshot",
+        label: "SkillSpring",
+      },
+      {
+        src: localFormcraftValidation,
+        alt: "FormCraft form validation screenshot",
+        label: "FormCraft",
+      },
+      {
+        src: deployedCampusflowDashboard,
+        alt: "CampusFlow dashboard screenshot",
+        label: "CampusFlow",
+      },
+      {
+        src: deployedOpenshelfSearchResults,
+        alt: "OpenShelf search results screenshot",
+        label: "OpenShelf",
+      },
+    ],
   },
   {
-    src: localFormcraftValidation,
-    alt: "FormCraft form validation screenshot",
-    label: "FormCraft",
-  },
-  {
-    src: deployedCampusflowDashboard,
-    alt: "CampusFlow dashboard screenshot",
-    label: "CampusFlow",
-  },
-  {
-    src: deployedOpenshelfSearchResults,
-    alt: "OpenShelf search results screenshot",
-    label: "OpenShelf",
+    id: "mit-computer-systems-security",
+    eyebrow: "COURSE",
+    title: "Computer Systems Security",
+    organization: "Massachusetts Institute of Technology (MIT)",
+    meta: "MIT OpenCourseWare — 6.858 Computer Systems Security, Fall 2014",
+    metaIcon: "book",
+    description:
+      "Independently studied MIT's Computer Systems Security course, completing all 11 lectures and manually working through the accompanying lecture notes, practice questions, examination papers, and laboratory assignments. This self-directed learning strengthened my understanding of computer systems security and practical security concepts.",
+    listLabel: "Learning completed",
+    items: [
+      "All 11 lectures watched",
+      "Lecture notes studied",
+      "Practice questions completed",
+      "Examination papers worked through",
+      "Laboratory assignments completed manually",
+      "Independent, self-paced learning",
+    ],
+    link: {
+      label: "View MIT OpenCourseWare Course",
+      href: "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/download/",
+      ariaLabel:
+        "View MIT OpenCourseWare 6.858 Computer Systems Security course (opens in a new tab)",
+      icon: "external",
+    },
+    mediaLabel: "Course lecture",
+    media: {
+      src: mitLecture,
+      alt: "MIT 6.858 Computer Systems Security lecture slide screenshot",
+    },
+    mediaPlaceholderLabel: "Course lecture image",
+    galleryLabel: "Lecture screenshots",
+    gallery: null,
   },
 ];
 
@@ -242,6 +339,64 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const visibleProjects =
     projectView === "default" ? projects.slice(0, 3) : projects.slice(3);
+
+  const [activeOthersCard, setActiveOthersCard] = useState(0);
+  const [flip, setFlip] = useState<{
+    id: number;
+    from: number;
+    to: number;
+    direction: "next" | "prev";
+  } | null>(null);
+  const [peek, setPeek] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const flipTimerRef = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const update = () =>
+      setPeek(Math.round(stage.getBoundingClientRect().height * 0.2));
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (flipTimerRef.current !== null) {
+        window.clearTimeout(flipTimerRef.current);
+      }
+    },
+    [],
+  );
+
+  const flipOthersCard = (direction: "next" | "prev") => {
+    if (flip) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reduced ? 1 : 850;
+    const from = activeOthersCard;
+    const to =
+      direction === "next"
+        ? (from + 1) % othersCards.length
+        : (from - 1 + othersCards.length) % othersCards.length;
+    setFlip({ id: Date.now(), from, to, direction });
+    setActiveOthersCard(to);
+    flipTimerRef.current = window.setTimeout(() => {
+      setFlip(null);
+      flipTimerRef.current = null;
+    }, duration + 40);
+  };
+
+  const onOthersStackKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      flipOthersCard("next");
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      flipOthersCard("prev");
+    }
+  };
 
   useEffect(() => {
     const navbar = document.getElementById("navbar");
@@ -754,88 +909,88 @@ function App() {
         <section id="others" className="section">
           <div className="container-tight">
             <SectionLabel number="07" title="Others" />
-            <h3 className="h2-lg mt-6">
-              Internship <span className="display-italic">experience.</span>
-            </h3>
-            <article className="internship-card">
-              <div className="internship-main">
-                <span className="eyebrow">INTERNSHIP</span>
-                <h4 className="internship-role">Front-End Development Intern</h4>
-                <p className="internship-org">Codveda Technologies</p>
-                <p className="internship-dates">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M16 3v4M8 3v4M3 10h18" />
-                  </svg>
-                  27 December 2026 – 27 January 2027
-                </p>
-                <p className="internship-description">
-                  Completed six practical frontend development tasks across three levels as a Front-End Development Intern at Codveda Technologies.
-                </p>
-                <p className="eyebrow internship-subhead">Skills learned</p>
-                <div className="pills">
-                  {internshipSkills.map((skill) => (
-                    <span className="pill" key={skill}>
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  className="internship-link"
-                  href="https://github.com/aksbhgt/codveda-frontend-internship"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View Codveda frontend internship repository on GitHub (opens in a new tab)"
-                >
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.19a11.06 11.06 0 0 1 5.79 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
-                  </svg>
-                  GitHub Repository <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <div className="internship-media">
-                <div>
-                  <p className="eyebrow">Certification</p>
-                  <div
-                    className="certificate-placeholder"
-                    role="img"
-                    aria-label="Certification image placeholder"
-                  />
-                </div>
-                <div>
-                  <p className="eyebrow">Project screenshots</p>
-                  <div className="internship-gallery">
-                    {internshipGallery.map((shot) => (
-                      <button
-                        type="button"
-                        className="internship-shot"
-                        key={shot.label}
-                        onClick={() =>
+            <div className="others-heading-row mt-6">
+              <h3 className="h2-lg">
+                Internship &amp; <span className="display-italic">learning.</span>
+              </h3>
+              <button
+                type="button"
+                className="stack-toggle"
+                disabled={Boolean(flip)}
+                onClick={() => flipOthersCard("next")}
+                aria-label={`Flip to ${othersCards[(activeOthersCard + 1) % othersCards.length].title} card`}
+              >
+                <span aria-hidden="true">↻</span>
+                {othersCards[(activeOthersCard + 1) % othersCards.length].title}
+              </button>
+            </div>
+            <div
+              className={`card-stack${flip ? " is-flipping" : ""}${flip?.direction === "prev" ? " flip-prev" : ""}`}
+              style={{ "--peek": `${peek}px` } as CSSProperties}
+              onKeyDown={onOthersStackKeyDown}
+              aria-busy={Boolean(flip)}
+            >
+              <div className="card-stack-stage" ref={stageRef}>
+                {othersCards.map((card, index) => {
+                  const isActive = index === activeOthersCard;
+                  const isNext = index === (activeOthersCard + 1) % othersCards.length;
+                  const stateClass = isActive
+                    ? "is-active"
+                    : isNext
+                      ? "is-next"
+                      : "is-hidden";
+                  return (
+                    <div
+                      className={`card-stack-item ${stateClass}`}
+                      key={card.id}
+                      inert={!isActive}
+                      aria-hidden={!isActive}
+                    >
+                      <OthersCard
+                        data={card}
+                        onCardClick={
+                          isActive && activeOthersCard > 0
+                            ? () => flipOthersCard("prev")
+                            : undefined
+                        }
+                        onOpenImage={(shot) =>
                           setActiveImage({ src: shot.src, alt: shot.alt })
                         }
-                        aria-label={`Open ${shot.label} preview`}
-                      >
-                        <img
-                          src={shot.src}
-                          alt={shot.alt}
-                          width="1366"
-                          height="900"
-                          loading="lazy"
-                        />
-                      </button>
-                    ))}
+                      />
+                    </div>
+                  );
+                })}
+                {flip && (
+                  <div
+                    key={flip.id}
+                    className={`turning-page${flip.direction === "prev" ? " flip-prev" : ""}`}
+                    aria-hidden="true"
+                  >
+                    <div className="card-face card-face-front">
+                      <OthersCard
+                        data={othersCards[flip.from]}
+                        onOpenImage={(shot) =>
+                          setActiveImage({ src: shot.src, alt: shot.alt })
+                        }
+                      />
+                    </div>
+                    <div className="card-face card-face-back" />
                   </div>
-                </div>
+                )}
+                <button
+                  type="button"
+                  className="stack-peek-trigger"
+                  disabled={Boolean(flip) || peek === 0}
+                  onClick={() => flipOthersCard("next")}
+                  aria-label={`Show next card: ${othersCards[(activeOthersCard + 1) % othersCards.length].title}`}
+                >
+                  <span className="stack-peek-pill">
+                    <span aria-hidden="true">↓</span>
+                    {othersCards[(activeOthersCard + 1) % othersCards.length].title}
+                  </span>
+                </button>
               </div>
-            </article>
+            </div>
           </div>
         </section>
 
@@ -974,6 +1129,145 @@ function App() {
         )}
       </div>
     </>
+  );
+}
+
+function OthersCard({
+  data,
+  onCardClick,
+  onOpenImage,
+}: {
+  data: OthersCardData;
+  onCardClick?: () => void;
+  onOpenImage: (shot: GalleryShot) => void;
+}) {
+  return (
+    <article
+      className={`internship-card${onCardClick ? " is-flippable" : ""}`}
+      onClick={(event) => {
+        if (!onCardClick) return;
+        const target = event.target as HTMLElement;
+        if (target.closest("a, button, input, textarea")) return;
+        onCardClick();
+      }}
+    >
+      <div className="internship-main">
+        <span className="eyebrow">{data.eyebrow}</span>
+        <h4 className="internship-role">{data.title}</h4>
+        <p className="internship-org">{data.organization}</p>
+        <p className="internship-dates">
+          {data.metaIcon === "calendar" ? (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 10h18" />
+            </svg>
+          ) : (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          )}
+          {data.meta}
+        </p>
+        <p className="internship-description">{data.description}</p>
+        <p className="eyebrow internship-subhead">{data.listLabel}</p>
+        <div className="pills">
+          {data.items.map((item) => (
+            <span className="pill" key={item}>
+              {item}
+            </span>
+          ))}
+        </div>
+        <a
+          className="internship-link"
+          href={data.link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={data.link.ariaLabel}
+        >
+          {data.link.icon === "github" ? (
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.19a11.06 11.06 0 0 1 5.79 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+          ) : (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M14 4h6v6" />
+              <path d="M20 4 10 14" />
+              <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+            </svg>
+          )}
+          {data.link.label} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div className="internship-media">
+        <div>
+          <p className="eyebrow">{data.mediaLabel}</p>
+          <div
+            className={`certificate-placeholder${data.media ? " has-image" : ""}`}
+            role={data.media ? undefined : "img"}
+            aria-label={data.media ? undefined : data.mediaPlaceholderLabel}
+          >
+            {data.media && (
+              <img src={data.media.src} alt={data.media.alt} loading="lazy" />
+            )}
+          </div>
+        </div>
+        <div>
+          <p className="eyebrow">{data.galleryLabel}</p>
+          <div className="internship-gallery">
+            {data.gallery
+              ? data.gallery.map((shot) => (
+                  <button
+                    type="button"
+                    className="internship-shot"
+                    key={shot.label}
+                    onClick={() => onOpenImage(shot)}
+                    aria-label={`Open ${shot.label} preview`}
+                  >
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      width="1366"
+                      height="900"
+                      loading="lazy"
+                    />
+                  </button>
+                ))
+              : Array.from({ length: GALLERY_PLACEHOLDER_COUNT }, (_, index) => (
+                  <div
+                    className="internship-shot internship-shot-placeholder"
+                    key={index}
+                    aria-hidden="true"
+                  />
+                ))}
+          </div>
+        </div>
+      </div>
+    </article>
   );
 }
 
