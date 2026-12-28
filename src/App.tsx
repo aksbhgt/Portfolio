@@ -26,6 +26,7 @@ import deployedCampusflowDashboard from "../assets/deployed-campusflow-dashboard
 import deployedOpenshelfSearchResults from "../assets/deployed-openshelf-search-results.png";
 import safelineWafDashboard from "../assets/safeline-waf-dashboard.png";
 import sentinelforgeDashboard from "../assets/sentinelforge-dashboard.png";
+import skillsLiquidBg from "../assets/skills-liquid-bg.svg";
 import mitLecture from "../assets/mit-lecture.png";
 import mitGallery1 from "../assets/mit-gallery-1.png";
 import mitGallery2 from "../assets/mit-gallery-2.png";
@@ -875,7 +876,12 @@ function App() {
           </div>
         </section>
 
-        <section id="skills" className="section">
+        <section id="skills" className="section skills-section">
+          <div
+            className="skills-bg"
+            aria-hidden="true"
+            style={{ backgroundImage: `url(${skillsLiquidBg})` }}
+          />
           <div className="container-tight">
             <SectionLabel number="04" title="Skills" />
             <div className="row-between mt-8">

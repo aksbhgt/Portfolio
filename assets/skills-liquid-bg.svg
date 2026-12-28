@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9f6f0"/>
+      <stop offset="0.5" stop-color="#f3f6fa"/>
+      <stop offset="1" stop-color="#faf3ee"/>
+    </linearGradient>
+    <radialGradient id="blobBlue">
+      <stop offset="0" stop-color="#8fc4ee" stop-opacity="0.85"/>
+      <stop offset="0.65" stop-color="#b8daf5" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#dcecf9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobLavender">
+      <stop offset="0" stop-color="#c3b2ee" stop-opacity="0.78"/>
+      <stop offset="0.6" stop-color="#dcd2f7" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#eee9fb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobPeach">
+      <stop offset="0" stop-color="#f6bfa0" stop-opacity="0.8"/>
+      <stop offset="0.65" stop-color="#fad9c2" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#fdf0e6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobMint">
+      <stop offset="0" stop-color="#9fdcc9" stop-opacity="0.75"/>
+      <stop offset="0.6" stop-color="#c9ede0" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#e8f7f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobBlush">
+      <stop offset="0" stop-color="#f2b8cc" stop-opacity="0.7"/>
+      <stop offset="0.65" stop-color="#f9d9e4" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#fdf0f5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon1" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#c7e2f7" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="ribbon2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f9d8bd" stop-opacity="0.42"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#d7ccf6" stop-opacity="0.4"/>
+    </linearGradient>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+    <filter id="silk" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.035"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#base)"/>
+
+  <!-- Soft luminous colour pools -->
+  <g filter="url(#soft)">
+    <ellipse cx="260" cy="220" rx="430" ry="300" fill="url(#blobBlue)"/>
+    <ellipse cx="820" cy="120" rx="400" ry="260" fill="url(#blobLavender)"/>
+    <ellipse cx="1400" cy="260" rx="420" ry="320" fill="url(#blobPeach)"/>
+    <ellipse cx="380" cy="740" rx="440" ry="280" fill="url(#blobMint)"/>
+    <ellipse cx="1120" cy="760" rx="460" ry="300" fill="url(#blobBlush)"/>
+    <ellipse cx="1500" cy="640" rx="300" ry="240" fill="url(#blobBlue)"/>
+  </g>
+
+  <!-- Flowing liquid ribbons -->
+  <g filter="url(#silk)">
+    <path d="M-120 360 C 220 190, 420 560, 780 380 C 1080 225, 1330 470, 1740 250 L 1740 430 C 1350 620, 1080 390, 790 540 C 450 715, 210 390, -120 560 Z" fill="url(#ribbon1)"/>
+    <path d="M-120 720 C 240 540, 480 830, 860 650 C 1180 495, 1420 760, 1740 590 L 1740 790 C 1430 930, 1170 690, 860 820 C 500 975, 220 730, -120 900 Z" fill="url(#ribbon2)"/>
+    <path d="M-100 90 C 260 260, 540 -60, 900 140 C 1220 320, 1440 40, 1720 170 L 1720 20 L -100 20 Z" fill="#ffffff" opacity="0.38"/>
+  </g>
+
+  <!-- Specular liquid highlights -->
+  <g opacity="0.55" filter="url(#silk)">
+    <ellipse cx="520" cy="340" rx="240" ry="42" transform="rotate(-14 520 340)" fill="#ffffff" opacity="0.75"/>
+    <ellipse cx="1180" cy="560" rx="280" ry="46" transform="rotate(-10 1180 560)" fill="#ffffff" opacity="0.65"/>
+    <ellipse cx="960" cy="240" rx="180" ry="30" transform="rotate(12 960 240)" fill="#ffffff" opacity="0.55"/>
+  </g>
+
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.9"/>
+</svg>
