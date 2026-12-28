@@ -44,11 +44,39 @@ const socialLinks = [
 
 const certificates = [
   {
-    image: certificate1,
-    alt: "Design-o-thon certificate",
-    title: "Design-o-thon",
-    issuer: "Inspiria Knowledge Campus · 2026",
-    note: "Completed a 1-Day Designathon, designing a user-focused shopping website UI/UX while applying design thinking, visual hierarchy, and rapid prototyping under time constraints.",
+    image: certificate6,
+    alt: "OPSWAT Cybersecurity Fundamentals Associate certificate",
+    title: "Cybersecurity Fundamentals Associate (OCFA)",
+    issuer: "OPSWAT Academy · 2026",
+    note: "Completed the OPSWAT Academy Cybersecurity Fundamentals Associate (OCFA) program, building a foundation in core cybersecurity concepts and earning 1.25 CPE credits.",
+  },
+  {
+    image: certificate9,
+    alt: "Cisco Networking Academy Ethical Hacker certificate of course completion",
+    title: "Ethical Hacker",
+    issuer: "Cisco Networking Academy · 2026",
+    note: "Earned the Cisco Networking Academy student-level credential for Ethical Hacker, covering penetration testing methodology, vulnerability scanning, exploitation across networks, applications and cloud/IoT, and reporting.",
+  },
+  {
+    image: certificate8,
+    alt: "Cisco Networking Academy Networking Basics certificate of course completion",
+    title: "Networking Basics",
+    issuer: "Cisco Networking Academy · 2026",
+    note: "Earned the Cisco Networking Academy student-level credential for Networking Basics, covering network communication, Ethernet, IPv4/IPv6 addressing, routers, and connectivity troubleshooting.",
+  },
+  {
+    image: certificate7,
+    alt: "OPSWAT Academy Introduction to Critical Infrastructure Protection (ICIP) certificate",
+    title: "Introduction to Critical Infrastructure Protection (ICIP)",
+    issuer: "OPSWAT Academy · 2026",
+    note: "Completed the OPSWAT Academy Introduction to Critical Infrastructure Protection (ICIP) program, earning 0.50 CPE credits with certification valid through December 2027.",
+  },
+  {
+    image: certificate4,
+    alt: "APJ-RAISE Research Foundations completion certificate",
+    title: "Research Foundations",
+    issuer: "APJ-RAISE · 2026",
+    note: "Completed the APJ-RAISE self-paced Research Foundations course, including a hands-on research proposal reviewed and approved, finishing with a final test score of 90%.",
   },
   {
     image: certificate2,
@@ -65,13 +93,6 @@ const certificates = [
     note: "Completed the GitKraken Learn AI for Software Development course, gaining practical insights into AI-assisted software development workflows and modern development practices.",
   },
   {
-    image: certificate4,
-    alt: "APJ-RAISE Research Foundations completion certificate",
-    title: "Research Foundations",
-    issuer: "APJ-RAISE · 2026",
-    note: "Completed the APJ-RAISE self-paced Research Foundations course, including a hands-on research proposal reviewed and approved, finishing with a final test score of 90%.",
-  },
-  {
     image: certificate5,
     alt: "be10x AI Tools Workshop completion certificate",
     title: "AI Tools & Claude Workshop",
@@ -79,32 +100,11 @@ const certificates = [
     note: "Completed the be10x AI Tools & Claude Workshop, learning to create presentations with AI in under 5 minutes, analyze data in under 30 minutes, and code and debug using AI in under 10 minutes.",
   },
   {
-    image: certificate6,
-    alt: "OPSWAT Cybersecurity Fundamentals Associate certificate",
-    title: "Cybersecurity Fundamentals Associate (OCFA)",
-    issuer: "OPSWAT Academy · 2026",
-    note: "Completed the OPSWAT Academy Cybersecurity Fundamentals Associate (OCFA) program, building a foundation in core cybersecurity concepts and earning 1.25 CPE credits.",
-  },
-  {
-    image: certificate7,
-    alt: "OPSWAT Academy Introduction to Critical Infrastructure Protection (ICIP) certificate",
-    title: "Introduction to Critical Infrastructure Protection (ICIP)",
-    issuer: "OPSWAT Academy · 2026",
-    note: "Completed the OPSWAT Academy Introduction to Critical Infrastructure Protection (ICIP) program, earning 0.50 CPE credits with certification valid through December 2027.",
-  },
-  {
-    image: certificate8,
-    alt: "Cisco Networking Academy Networking Basics certificate of course completion",
-    title: "Networking Basics",
-    issuer: "Cisco Networking Academy · 2026",
-    note: "Earned the Cisco Networking Academy student-level credential for Networking Basics, covering network communication, Ethernet, IPv4/IPv6 addressing, routers, and connectivity troubleshooting.",
-  },
-  {
-    image: certificate9,
-    alt: "Cisco Networking Academy Ethical Hacker certificate of course completion",
-    title: "Ethical Hacker",
-    issuer: "Cisco Networking Academy · 2026",
-    note: "Earned the Cisco Networking Academy student-level credential for Ethical Hacker, covering penetration testing methodology, vulnerability scanning, exploitation across networks, applications and cloud/IoT, and reporting.",
+    image: certificate1,
+    alt: "Design-o-thon certificate",
+    title: "Design-o-thon",
+    issuer: "Inspiria Knowledge Campus · 2026",
+    note: "Completed a 1-Day Designathon, designing a user-focused shopping website UI/UX while applying design thinking, visual hierarchy, and rapid prototyping under time constraints.",
   },
 ];
 
