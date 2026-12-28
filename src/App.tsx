@@ -585,7 +585,18 @@ function App() {
             <div className="hero-stage">
               <h1 className="hero-title reveal">
                 <span className="outline">AKASH</span>
-                <span className="display-italic">Bhagat</span>
+                <span className="display-italic wave-word" aria-label="Bhagat">
+                  {"Bhagat".split("").map((letter, index) => (
+                    <span
+                      aria-hidden="true"
+                      className="wave-letter"
+                      key={`${letter}-${index}`}
+                      style={{ animationDelay: `${index * 60}ms` }}
+                    >
+                      {letter}
+                    </span>
+                  ))}
+                </span>
               </h1>
               <div className="portrait-wrap reveal" data-delay="200">
                 <FlipCard

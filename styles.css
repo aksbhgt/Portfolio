@@ -218,6 +218,21 @@ img { display: block; max-width: 100%; }
 @media (min-width: 768px) { .hero-title { font-size: 11vw; } }
 .hero-title .outline { display: block; -webkit-text-stroke: 1.5px var(--foreground); color: transparent; }
 .hero-title .display-italic { display: block; position: relative; font-weight: 400; }
+.hero-title .wave-word { display: flex; justify-content: center; }
+.wave-letter {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wave-word:hover .wave-letter { animation: hero-wave 1.15s ease-in-out infinite; }
+}
+@keyframes hero-wave {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-0.11em) rotate(-5deg); }
+  70% { transform: translateY(0.04em) rotate(3deg); }
+}
 
 .portrait-wrap { position: relative; z-index: 1; margin-top: -6vw; display: flex; justify-content: center; }
 @media (min-width: 768px) { .portrait-wrap { margin-top: -5vw; } }
