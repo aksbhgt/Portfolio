@@ -24,6 +24,7 @@ import localFormcraftValidation from "../assets/local-formcraft-validation.png";
 import deployedCampusflowDashboard from "../assets/deployed-campusflow-dashboard.png";
 import deployedOpenshelfSearchResults from "../assets/deployed-openshelf-search-results.png";
 import safelineWafDashboard from "../assets/safeline-waf-dashboard.png";
+import sentinelforgeDashboard from "../assets/sentinelforge-dashboard.png";
 import mitLecture from "../assets/mit-lecture.png";
 import mitGallery1 from "../assets/mit-gallery-1.png";
 import mitGallery2 from "../assets/mit-gallery-2.png";
@@ -358,6 +359,15 @@ const projects = [
     href: "https://github.com/aksbhgt/safeline-waf",
     image: safelineWafDashboard,
     alt: "SafeLine WAF dashboard overview showing real-time security events",
+  },
+  {
+    title: "SentinelForge  SOC & SIEM Home Lab",
+    category: "SOC & SIEM",
+    description:
+      "A lightweight, local-first Security Information and Event Management (SIEM) platform built to ingest Windows event logs, detect suspicious activity, investigate security alerts, and manage incidents using a Python backend and interactive React dashboard.",
+    href: "https://github.com/aksbhgt/sentinelforge-soc-siem.git",
+    image: sentinelforgeDashboard,
+    alt: "SentinelForge dashboard overview showing Windows event monitoring and security alerts",
   },
 ];
 
