@@ -361,10 +361,10 @@ const projects = [
     alt: "SafeLine WAF dashboard overview showing real-time security events",
   },
   {
-    title: "SentinelForge  SOC & SIEM Home Lab",
-    category: "SOC & SIEM",
+    title: "SentinelForge",
+    category: "SOC & SIEM HOME LAB",
     description:
-      "Local-first SIEM lab for Windows logs, threat alerts and incident response.",
+      "Local-first SIEM lab for Windows logs, threat alerts and incident response.\nPython backend and React dashboard.",
     href: "https://github.com/aksbhgt/sentinelforge-soc-siem.git",
     image: sentinelforgeDashboard,
     alt: "SentinelForge dashboard overview showing Windows event monitoring and security alerts",
