@@ -15,6 +15,7 @@ import certificate5 from "../assets/certificate-5.jpg";
 import certificate6 from "../assets/certificate-6.png";
 import certificate7 from "../assets/certificate-7.png";
 import certificate8 from "../assets/certificate-8.png";
+import certificate9 from "../assets/certificate-9.png";
 import creativeThinkerCard from "../assets/creative-thinker-card.png";
 import fresherCard from "../assets/fresher-card.png";
 import quoteFlow from "../assets/quoteflow.webp";
@@ -97,6 +98,13 @@ const certificates = [
     title: "Networking Basics",
     issuer: "Cisco Networking Academy · 2026",
     note: "Earned the Cisco Networking Academy student-level credential for Networking Basics, covering network communication, Ethernet, IPv4/IPv6 addressing, routers, and connectivity troubleshooting.",
+  },
+  {
+    image: certificate9,
+    alt: "Cisco Networking Academy Ethical Hacker certificate of course completion",
+    title: "Ethical Hacker",
+    issuer: "Cisco Networking Academy · 2026",
+    note: "Earned the Cisco Networking Academy student-level credential for Ethical Hacker, covering penetration testing methodology, vulnerability scanning, exploitation across networks, applications and cloud/IoT, and reporting.",
   },
 ];
 
