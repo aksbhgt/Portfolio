@@ -663,89 +663,168 @@ img { display: block; max-width: 100%; }
    12. Others
    ========================================================================== */
 #others { scroll-margin-top: 64px; overflow-x: clip; }
-.others-heading-row { display: flex; flex-direction: column; gap: 4px; }
+.others-heading-row { display: flex; flex-direction: column; gap: 16px; }
 
-.others-flip-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
+.card-stack {
+  --flip-duration: 900ms;
+  --card-width: 83.3333%;
+  --reveal: 20%;
+  --reveal-factor: .2;
+  --reveal-y: 0px;
+  --arrow-gap: 12px;
   margin-top: 40px;
-  align-items: stretch;
+  padding-bottom: var(--reveal-y);
+  perspective: 2200px;
 }
-@media (min-width: 900px) {
-  .others-flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 899px) {
+  .card-stack {
+    --card-width: 89.2857%;
+    --reveal: 12%;
+    --reveal-factor: .12;
+    --arrow-gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .card-stack { --flip-duration: 1ms; } }
+.card-stack.is-flipping { pointer-events: none; }
+.card-stack-stage {
+  display: grid;
+  position: relative;
+  width: var(--card-width);
+  perspective: 2200px;
+  transform-style: preserve-3d;
+}
+.card-stack-item {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: transform var(--flip-duration) cubic-bezier(.22, .61, .36, 1);
+}
+.card-stack-item > .internship-card,
+.turning-page .internship-card { height: 100%; }
+.card-stack-item.is-active { transform: translate(0, 0); z-index: 3; }
+.card-stack-item.is-next { transform: translate(var(--reveal), var(--reveal)); z-index: 1; }
+.card-stack-item.is-hidden {
+  transform: translate(var(--reveal), var(--reveal)) scale(.98);
+  visibility: hidden;
+  z-index: 1;
 }
 
-/* Both faces share one grid cell so the card grows to fit its tallest face
-   (front or back) with no clipping or inner scrollbars, while the grid keeps
-   side-by-side cards the same height. */
-.others-flip-card.ft-flip-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  height: auto;
-  cursor: pointer;
+/* Realistic corner-peel page turn: the sheet lifts from its bottom-right
+   corner and folds diagonally toward the top-left, then unfolds in reverse. */
+@keyframes pageTurnNext {
+  0% {
+    transform: rotate3d(1, -1, 0, 0deg) translate3d(0, 0, 0);
+  }
+  22% {
+    transform: rotate3d(1, -1, 0, -38deg) translate3d(-2%, -2%, 18px);
+  }
+  60% {
+    transform: rotate3d(1, -1, 0, -118deg) translate3d(-5%, -5%, 26px);
+  }
+  100% {
+    transform: rotate3d(1, -1, 0, -180deg) translate3d(0, 0, 0);
+  }
 }
-.others-flip-card .ft-flip-card__lift,
-.others-flip-card .ft-flip-card__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  height: auto;
+@keyframes pageTurnPrev {
+  0% {
+    transform: rotate3d(1, -1, 0, -180deg) translate3d(0, 0, 0);
+  }
+  40% {
+    transform: rotate3d(1, -1, 0, -118deg) translate3d(-5%, -5%, 26px);
+  }
+  78% {
+    transform: rotate3d(1, -1, 0, -38deg) translate3d(-2%, -2%, 18px);
+  }
+  100% {
+    transform: rotate3d(1, -1, 0, 0deg) translate3d(0, 0, 0);
+  }
 }
-.others-flip-card .ft-flip-card__face {
-  position: relative;
-  grid-area: 1 / 1;
-  height: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
+@keyframes pageBackFade {
+  0%, 52% { opacity: 1; }
+  100% { opacity: 0; }
 }
-.others-flip-card .ft-flip-card__inner,
-.others-flip-card .ft-flip-card__face {
+@keyframes pageCurlShade {
+  0% { opacity: 0; }
+  25% { opacity: .9; }
+  65% { opacity: .55; }
+  100% { opacity: 0; }
+}
+.turning-page {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  transform-origin: 100% 100%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  filter: drop-shadow(-12px 18px 34px rgb(28 29 36 / 16%));
+  animation: pageTurnNext var(--flip-duration) cubic-bezier(.36, .02, .18, 1) forwards;
+}
+.turning-page.flip-prev {
+  animation-name: pageTurnPrev;
+  animation-timing-function: cubic-bezier(.36, .02, .18, 1);
+}
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card-face-front { position: relative; height: 100%; }
+.turning-page .card-face-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   border-radius: 1.5rem;
+  background: linear-gradient(
+    315deg,
+    rgb(28 29 36 / 26%) 0%,
+    rgb(28 29 36 / 6%) 28%,
+    rgb(255 255 255 / 18%) 46%,
+    transparent 68%
+  );
+  animation: pageCurlShade var(--flip-duration) ease-in-out forwards;
+  pointer-events: none;
 }
-.others-flip-card .ft-flip-card__front,
-.others-flip-card .ft-flip-card__back {
-  padding: 0;
+.card-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotate3d(1, -1, 0, 180deg);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: linear-gradient(315deg, var(--card), var(--secondary));
+  box-shadow: -12px 18px 40px rgb(28 29 36 / 12%);
+  animation: pageBackFade var(--flip-duration) ease forwards;
 }
-.others-face.internship-card {
-  height: auto;
-  margin: 0;
-}
-.others-face-front.internship-card {
-  grid-template-columns: 1fr;
-  align-content: start;
-}
-@media (min-width: 900px) {
-  .others-face-front.internship-card { grid-template-columns: 1.1fr 1fr; gap: 24px; padding: 28px; }
-}
-.others-face-back-card.internship-card {
-  grid-template-columns: 1fr;
-  align-content: start;
-}
-@media (min-width: 900px) {
-  .others-face-back-card.internship-card { grid-template-columns: 1.15fr 1fr; gap: 24px; padding: 28px; }
-}
-.others-flip-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 28px;
-  font-size: 12px;
-  color: var(--muted-foreground);
-  letter-spacing: .02em;
-}
-.others-flip-hint-arrow {
-  display: inline-grid;
+
+.stack-arrow {
+  position: absolute;
+  left: calc(100% + var(--arrow-gap));
+  top: 50%;
+  z-index: 8;
+  display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 48px;
+  height: 48px;
+  transform: translateY(-50%);
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--background);
+  background: var(--card);
+  box-shadow: 0 8px 24px rgb(28 29 36 / 16%);
   color: var(--foreground);
-  font-size: 14px;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease, border-color .2s ease;
 }
+@media (max-width: 899px) {
+  .stack-arrow { width: 40px; height: 40px; font-size: 18px; }
+}
+.stack-arrow:hover {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+  transform: translateY(-50%) scale(1.06);
+}
+.stack-arrow:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+.stack-arrow:disabled { opacity: .6; cursor: default; }
 
 .internship-card {
   display: grid;
