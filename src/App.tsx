@@ -1,12 +1,5 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { ProjectDeck, type Project } from "@/components/ui/scroll-stacking-cards";
 import portrait from "../assets/akash-portrait.jpg";
 import portraitBack from "../assets/akash-portrait-back.png";
 import { FlipCard } from "./components/ui/fancy-flip-card";
@@ -367,70 +360,25 @@ function App() {
   const visibleProjects =
     projectView === "default" ? projects.slice(0, 3) : projects.slice(3);
 
-  const [activeOthersCard, setActiveOthersCard] = useState(0);
-  const [flip, setFlip] = useState<{
-    id: number;
-    from: number;
-    to: number;
-    direction: "next" | "prev";
-  } | null>(null);
-  const [revealY, setRevealY] = useState(0);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const flipTimerRef = useRef<number | null>(null);
+  const openGalleryImage = (shot: GalleryShot) =>
+    setActiveImage({ src: shot.src, alt: shot.alt });
 
-  useLayoutEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const update = () => {
-      const factor =
-        Number.parseFloat(
-          getComputedStyle(stage.closest(".card-stack") as HTMLElement).getPropertyValue(
-            "--reveal-factor",
-          ),
-        ) || 0.2;
-      setRevealY(Math.round(stage.getBoundingClientRect().height * factor));
-    };
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(stage);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(
-    () => () => {
-      if (flipTimerRef.current !== null) {
-        window.clearTimeout(flipTimerRef.current);
-      }
-    },
-    [],
-  );
-
-  const flipOthersCard = (direction: "next" | "prev") => {
-    if (flip) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const duration = reduced ? 1 : 850;
-    const from = activeOthersCard;
-    const to =
-      direction === "next"
-        ? (from + 1) % othersCards.length
-        : (from - 1 + othersCards.length) % othersCards.length;
-    setFlip({ id: Date.now(), from, to, direction });
-    setActiveOthersCard(to);
-    flipTimerRef.current = window.setTimeout(() => {
-      setFlip(null);
-      flipTimerRef.current = null;
-    }, duration + 40);
-  };
-
-  const onOthersStackKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      event.preventDefault();
-      flipOthersCard("next");
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      event.preventDefault();
-      flipOthersCard("prev");
-    }
-  };
+  const othersDeckProjects: Project[] = othersCards.map((card) => ({
+    name: card.title,
+    summary: `${card.organization} — ${card.description}`,
+    url: card.link.href,
+    display:
+      card.id === "codveda-internship"
+        ? "Codveda Technologies"
+        : "MIT OCW 6.858",
+    image: card.media?.src ?? card.gallery?.[0]?.src ?? "",
+    accent: card.id === "mit-computer-systems-security" ? "#A31F34" : "#1c1d24",
+    content: (
+      <div className="deck-card-content">
+        <OthersCard data={card} onOpenImage={openGalleryImage} />
+      </div>
+    ),
+  }));
 
   useEffect(() => {
     const navbar = document.getElementById("navbar");
@@ -959,82 +907,21 @@ function App() {
           </div>
         </section>
 
-        <section id="others" className="section">
+        <section id="others" className="section others-section">
           <div className="container-tight">
             <SectionLabel number="07" title="Others" />
             <div className="others-heading-row mt-6">
               <h3 className="h2-lg">
                 Internship &amp; <span className="display-italic">learning.</span>
               </h3>
-            </div>
-            <div
-              className={`card-stack${flip ? " is-flipping" : ""}${flip?.direction === "prev" ? " flip-prev" : ""}`}
-              style={{ "--reveal-y": `${revealY}px` } as CSSProperties}
-              onKeyDown={onOthersStackKeyDown}
-              aria-busy={Boolean(flip)}
-            >
-              <div className="card-stack-stage" ref={stageRef}>
-                {othersCards.map((card, index) => {
-                  const isActive = index === activeOthersCard;
-                  const isNext = index === (activeOthersCard + 1) % othersCards.length;
-                  const stateClass = isActive
-                    ? "is-active"
-                    : isNext
-                      ? "is-next"
-                      : "is-hidden";
-                  return (
-                    <div
-                      className={`card-stack-item ${stateClass}`}
-                      key={card.id}
-                      inert={!isActive}
-                      aria-hidden={!isActive}
-                    >
-                      <OthersCard
-                        data={card}
-                        onOpenImage={(shot) =>
-                          setActiveImage({ src: shot.src, alt: shot.alt })
-                        }
-                      />
-                    </div>
-                  );
-                })}
-                {flip && (
-                  <div
-                    key={flip.id}
-                    className={`turning-page${flip.direction === "prev" ? " flip-prev" : ""}`}
-                    aria-hidden="true"
-                  >
-                    <div className="card-face card-face-front">
-                      <OthersCard
-                        data={othersCards[flip.from]}
-                        onOpenImage={(shot) =>
-                          setActiveImage({ src: shot.src, alt: shot.alt })
-                        }
-                      />
-                    </div>
-                    <div className="card-face card-face-back" />
-                  </div>
-                )}
-                <button
-                  type="button"
-                  className="stack-arrow"
-                  disabled={Boolean(flip)}
-                  onClick={() =>
-                    flipOthersCard(activeOthersCard === 0 ? "next" : "prev")
-                  }
-                  aria-label={
-                    activeOthersCard === 0
-                      ? "Flip to next card: Computer Systems Security"
-                      : "Flip back to previous card: Front-End Development Intern"
-                  }
-                >
-                  <span aria-hidden="true">
-                    {activeOthersCard === 0 ? "→" : "←"}
-                  </span>
-                </button>
-              </div>
+              <p className="muted small">Scroll to deal through the cards below.</p>
             </div>
           </div>
+          <ProjectDeck
+            projects={othersDeckProjects}
+            ground="#f7f5f1"
+            className="others-deck"
+          />
         </section>
 
         <section id="contact" className="section bg-secondary">
