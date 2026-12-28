@@ -8,6 +8,8 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import portrait from "../assets/akash-portrait.jpg";
+import portraitBack from "../assets/akash-portrait-back.png";
+import { FlipCard } from "./components/ui/fancy-flip-card";
 import agentMemory from "../assets/agent-memory.jpg";
 import bcaStudentCard from "../assets/bca-student-card.png";
 import cafeFinder from "../assets/cafe-finder.png";
@@ -588,14 +590,33 @@ function App() {
                 <span className="display-italic">Bhagat</span>
               </h1>
               <div className="portrait-wrap reveal" data-delay="200">
-                <div className="portrait">
-                  <img
-                    src={portrait}
-                    alt="Portrait of Akash Bhagat"
-                    width="1024"
-                    height="1280"
-                  />
-                </div>
+                <FlipCard
+                  className="portrait-flip-card"
+                  label="Flip portrait photo"
+                  trigger="hover"
+                  rotate="y"
+                  duration={700}
+                  glare={true}
+                  back={
+                    <div className="portrait-back-face">
+                      <img
+                        src={portraitBack}
+                        alt="Portrait of Akash Bhagat, alternate view"
+                        width="2048"
+                        height="2048"
+                      />
+                    </div>
+                  }
+                >
+                  <div className="portrait-front-face">
+                    <img
+                      src={portrait}
+                      alt="Portrait of Akash Bhagat"
+                      width="960"
+                      height="1280"
+                    />
+                  </div>
+                </FlipCard>
               </div>
             </div>
 

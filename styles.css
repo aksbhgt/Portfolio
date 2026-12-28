@@ -221,17 +221,62 @@ img { display: block; max-width: 100%; }
 
 .portrait-wrap { position: relative; z-index: 1; margin-top: -6vw; display: flex; justify-content: center; }
 @media (min-width: 768px) { .portrait-wrap { margin-top: -5vw; } }
-.portrait {
-  position: relative;
+
+/* Minimal utility fallbacks for fancy-flip-card (project has no Tailwind). */
+.ft-flip-card.relative { position: relative; }
+.ft-flip-card .absolute { position: absolute; }
+.ft-flip-card .size-full { width: 100%; height: 100%; }
+.ft-flip-card .overflow-hidden { overflow: hidden; }
+.ft-flip-card .rounded-2xl { border-radius: 1rem; }
+.ft-flip-card .border { border: 1px solid var(--border); }
+.ft-flip-card .p-4 { padding: 1rem; }
+.ft-flip-card .bg-card { background: var(--card); }
+.ft-flip-card .text-card-foreground { color: var(--foreground); }
+.ft-flip-card[class*="perspective"] { perspective: 1000px; }
+.ft-flip-card [class*="transform-style"] { transform-style: preserve-3d; }
+.ft-flip-card [class*="backface-visibility"] { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* FancyFlipCard integration (hero portrait) */
+.portrait-flip-card.ft-flip-card {
   width: 60%;
+  height: auto;
   aspect-ratio: 4 / 5;
+  cursor: pointer;
+}
+@media (min-width: 640px) { .portrait-flip-card.ft-flip-card { width: 44%; } }
+@media (min-width: 768px) { .portrait-flip-card.ft-flip-card { width: 36%; } }
+.portrait-flip-card .ft-flip-card__inner,
+.portrait-flip-card .ft-flip-card__face {
   border-radius: 999px 999px 0 0;
-  overflow: hidden;
+}
+.portrait-flip-card .ft-flip-card__face {
+  border: 0;
+  padding: 0;
   background: var(--muted);
 }
-@media (min-width: 640px) { .portrait { width: 44%; } }
-@media (min-width: 768px) { .portrait { width: 36%; } }
-.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.portrait-flip-card .ft-flip-card__front,
+.portrait-flip-card .ft-flip-card__back {
+  padding: 0;
+}
+.portrait-front-face,
+.portrait-back-face {
+  width: 100%;
+  height: 100%;
+}
+.portrait-front-face img,
+.portrait-back-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portrait-back-face {
+  background: linear-gradient(180deg, #d8d2c8 0%, #b9b2a7 100%);
+}
+.portrait-back-face img {
+  object-fit: contain;
+  object-position: center bottom;
+}
 
 .hero-grid {
   display: grid;
