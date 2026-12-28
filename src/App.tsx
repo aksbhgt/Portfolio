@@ -307,6 +307,45 @@ const services = [
 
 const projects = [
   {
+    title: "SentinelForge",
+    category: "SOC & SIEM HOME LAB",
+    description:
+      "Local-first SIEM lab for Windows logs, threat alerts and incident response.\nPython backend and React dashboard.",
+    links: [
+      { label: "GitHub", href: "https://github.com/aksbhgt/sentinelforge-soc-siem.git" },
+      {
+        label: "Technical Research & Analysis",
+        href: "https://vigorous-ginger-867.notion.site/SentinelForge-Detection-Engineering-and-Incident-Analysis-11db899161ce83159b5481739b86a10e?source=copy_link",
+      },
+    ],
+    image: sentinelforgeDashboard,
+    alt: "SentinelForge dashboard overview showing Windows event monitoring and security alerts",
+  },
+  {
+    title: "SafeLine WAF",
+    category: "WEB APPLICATION FIREWALL",
+    description:
+      "A custom lightweight Web Application Firewall that detects and blocks common web attacks while providing real-time security event monitoring through an interactive dashboard.",
+    href: "https://github.com/aksbhgt/safeline-waf",
+    image: safelineWafDashboard,
+    alt: "SafeLine WAF dashboard overview showing real-time security events",
+  },
+  {
+    title: "Agent Memory",
+    category: "SHARED AI MEMORY",
+    description:
+      "A local-first shared memory system for AI agents, built with Python, SQLite and MCP, features persistent memory and 14 MCP tools",
+    links: [
+      { label: "GitHub", href: "https://github.com/aksbhgt/agent-memory" },
+      {
+        label: "Latest Release",
+        href: "https://github.com/aksbhgt/agent-memory/releases/tag/v0.2.0",
+      },
+    ],
+    image: agentMemory,
+    alt: "Agent Memory architecture diagram showing AI agents, MCP server, SQLite FTS5 and Obsidian vault",
+  },
+  {
     title: "CareerPilot AI",
     category: "CAREER PREPARATION",
     description:
@@ -327,21 +366,6 @@ const projects = [
     alt: "QuoteFlow quotation and invoice management preview",
   },
   {
-    title: "Agent Memory",
-    category: "SHARED AI MEMORY",
-    description:
-      "A local-first shared memory system for AI agents, built with Python, SQLite and MCP, features persistent memory and 14 MCP tools",
-    links: [
-      { label: "GitHub", href: "https://github.com/aksbhgt/agent-memory" },
-      {
-        label: "Latest Release",
-        href: "https://github.com/aksbhgt/agent-memory/releases/tag/v0.2.0",
-      },
-    ],
-    image: agentMemory,
-    alt: "Agent Memory architecture diagram showing AI agents, MCP server, SQLite FTS5 and Obsidian vault",
-  },
-  {
     title: "Cafe Finder",
     category: "CAFE DISCOVERY",
     description:
@@ -350,30 +374,6 @@ const projects = [
     website: "https://cafe-finder.pages.dev/",
     image: cafeFinder,
     alt: "Cafe Finder homepage with café search and vibe tags preview",
-  },
-  {
-    title: "SafeLine WAF",
-    category: "WEB APPLICATION FIREWALL",
-    description:
-      "A custom lightweight Web Application Firewall that detects and blocks common web attacks while providing real-time security event monitoring through an interactive dashboard.",
-    href: "https://github.com/aksbhgt/safeline-waf",
-    image: safelineWafDashboard,
-    alt: "SafeLine WAF dashboard overview showing real-time security events",
-  },
-  {
-    title: "SentinelForge",
-    category: "SOC & SIEM HOME LAB",
-    description:
-      "Local-first SIEM lab for Windows logs, threat alerts and incident response.\nPython backend and React dashboard.",
-    links: [
-      { label: "GitHub", href: "https://github.com/aksbhgt/sentinelforge-soc-siem.git" },
-      {
-        label: "Technical Research & Analysis",
-        href: "https://vigorous-ginger-867.notion.site/SentinelForge-Detection-Engineering-and-Incident-Analysis-11db899161ce83159b5481739b86a10e?source=copy_link",
-      },
-    ],
-    image: sentinelforgeDashboard,
-    alt: "SentinelForge dashboard overview showing Windows event monitoring and security alerts",
   },
 ];
 
