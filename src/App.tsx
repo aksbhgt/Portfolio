@@ -920,6 +920,7 @@ function App() {
           <ProjectDeck
             projects={othersDeckProjects}
             ground="#f7f5f1"
+            showVisit={false}
             className="others-deck"
           />
         </section>

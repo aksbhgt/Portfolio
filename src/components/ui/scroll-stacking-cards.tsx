@@ -47,11 +47,13 @@ export type ProjectDeckProps = {
   projects?: Project[];
   /** The page ground; the cut-out corner that holds the visit button is filled with it. */
   ground?: string;
+  /** Set false when each card already carries its own link and the corner visit button is redundant. */
+  showVisit?: boolean;
   className?: string;
   children?: ReactNode;
 };
 
-export function ProjectDeck({ projects = DEFAULT_PROJECTS, ground = "#E7E8EA", className, children }: ProjectDeckProps) {
+export function ProjectDeck({ projects = DEFAULT_PROJECTS, ground = "#E7E8EA", showVisit = true, className, children }: ProjectDeckProps) {
   const deck = useRef(null as HTMLElement | null);
   const reduce = useReducedMotion() ?? false;
   const count = projects.length;
@@ -65,7 +67,7 @@ export function ProjectDeck({ projects = DEFAULT_PROJECTS, ground = "#E7E8EA", c
       <section ref={deck} className={cn("relative w-full", className)} style={{ height: `${Math.max(1, count) * 100}svh` }} aria-label="Projects">
         <div className="sticky top-0 grid h-[100svh] place-items-center overflow-hidden px-5 [perspective:1800px] sm:px-10 lg:px-14">
           {projects.map((p, i) => (
-            <Card key={p.url} p={p} i={i} count={count} progress={progress} still={reduce} ground={ground} />
+            <Card key={p.url} p={p} i={i} count={count} progress={progress} still={reduce} ground={ground} showVisit={showVisit} />
           ))}
         </div>
       </section>
@@ -84,8 +86,8 @@ function arrived(j: number, v: number, count: number) {
   return easeOut(clamp01((v * span - (j - 1)) / ENTER));
 }
 
-function Card({ p, i, count, progress, still, ground }: {
-  p: Project; i: number; count: number; progress: MotionValue<number>; still: boolean; ground: string;
+function Card({ p, i, count, progress, still, ground, showVisit }: {
+  p: Project; i: number; count: number; progress: MotionValue<number>; still: boolean; ground: string; showVisit: boolean;
 }) {
   // cards now lying on top of this one, counted smoothly
   const above = (v: number) => {
@@ -119,7 +121,7 @@ function Card({ p, i, count, progress, still, ground }: {
             className="block aspect-[16/9] w-full object-cover object-top max-sm:aspect-[4/5]"
           />
         )}
-        <Visit p={p} ground={ground} />
+        {showVisit && <Visit p={p} ground={ground} />}
         <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-[#0A0C14]" style={{ opacity: still ? 0 : dim }} />
       </div>
     </motion.article>

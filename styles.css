@@ -752,17 +752,15 @@ img { display: block; max-width: 100%; }
   .others-deck [class*="max-sm:w-full"] { width: 100%; }
 }
 
-/* Card body inside the deck: leave room for the corner "Visit" button and
-   keep everything reachable on shorter viewports. */
+/* Card body inside the deck: keep everything reachable on shorter viewports. */
 .deck-card-content {
   max-height: calc(100svh - 156px);
   overflow-y: auto;
   overscroll-behavior-y: auto;
   scrollbar-width: thin;
 }
-.deck-card-content .internship-card { padding-bottom: 96px; }
 @media (max-width: 899px) {
-  .deck-card-content .internship-card { gap: 20px; padding: 20px 20px 96px; }
+  .deck-card-content .internship-card { gap: 20px; padding: 20px; }
   .deck-card-content .internship-role { font-size: 24px; }
   .deck-card-content .internship-dates { margin-top: 8px; font-size: 12px; }
   .deck-card-content .internship-description { margin-top: 10px; font-size: 12px; line-height: 1.45; }
@@ -774,24 +772,16 @@ img { display: block; max-width: 100%; }
   .deck-card-content .internship-gallery { gap: 8px; }
 }
 @media (max-width: 639px) {
-  .deck-card-content .internship-card { gap: 10px; padding-top: 12px; }
-  .deck-card-content .internship-role { font-size: 21px; }
-  .deck-card-content .internship-dates { margin-top: 4px; }
-  .deck-card-content .internship-description { margin-top: 6px; font-size: 11.5px; line-height: 1.4; }
-  .deck-card-content .internship-subhead { margin-top: 8px; }
-  .deck-card-content .internship-link { margin-top: 8px; }
-  .deck-card-content .pills { gap: 4px; font-size: 10px; }
-  .deck-card-content .pill { padding: 3px 7px; }
-  .deck-card-content .internship-shot img { aspect-ratio: auto; height: 46px; }
-  .deck-card-content .internship-shot-placeholder { aspect-ratio: auto; height: 46px; }
-  .deck-card-content .certificate-placeholder { max-height: 140px; }
+  .deck-card-content .internship-card { gap: 14px; padding: 16px; }
+  .deck-card-content .internship-role { font-size: 22px; }
+  .deck-card-content .internship-dates { margin-top: 6px; }
+  .deck-card-content .internship-description { margin-top: 8px; }
+  .deck-card-content .internship-subhead { margin-top: 10px; }
+  .deck-card-content .internship-link { margin-top: 10px; }
+  .deck-card-content .pills { gap: 5px; font-size: 10.5px; }
+  .deck-card-content .pill { padding: 3px 8px; }
+  .deck-card-content .certificate-placeholder { max-height: 170px; }
   .deck-card-content .certificate-placeholder.has-image img { height: 100%; object-fit: contain; }
-  .others-deck [class*="text-[16px]"] { font-size: 14px; }
-  .others-deck [class*="text-[13px]"] { font-size: 11px; }
-  .others-deck .gap-4 { gap: .5rem; }
-  .others-deck .size-11 { width: 2.25rem; height: 2.25rem; }
-  .others-deck .py-3 { padding-top: .5rem; padding-bottom: .5rem; }
-  .others-deck .pl-5 { padding-left: .75rem; }
 }
 
 .internship-card {
