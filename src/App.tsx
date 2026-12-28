@@ -365,7 +365,13 @@ const projects = [
     category: "SOC & SIEM HOME LAB",
     description:
       "Local-first SIEM lab for Windows logs, threat alerts and incident response.\nPython backend and React dashboard.",
-    href: "https://github.com/aksbhgt/sentinelforge-soc-siem.git",
+    links: [
+      { label: "GitHub", href: "https://github.com/aksbhgt/sentinelforge-soc-siem.git" },
+      {
+        label: "Technical Research & Analysis",
+        href: "https://vigorous-ginger-867.notion.site/SentinelForge-Detection-Engineering-and-Incident-Analysis-11db899161ce83159b5481739b86a10e?source=copy_link",
+      },
+    ],
     image: sentinelforgeDashboard,
     alt: "SentinelForge dashboard overview showing Windows event monitoring and security alerts",
   },
