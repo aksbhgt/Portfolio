@@ -399,6 +399,7 @@ function App() {
   const [formMessage, setFormMessage] = useState("");
   const [formError, setFormError] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  const [isSent, setIsSent] = useState(false);
   const timelineRef = useRef<HTMLDivElement>(null);
   const [certPage, setCertPage] = useState(0);
   const certPageCount = Math.ceil(certificates.length / CERTIFICATES_PER_PAGE);
@@ -581,7 +582,10 @@ function App() {
     formData.set("email", email);
     formData.set("message", message);
     setFormMessage("Sending message...");
+    setIsSent(false);
     setIsSending(true);
+    const startedAt = performance.now();
+    let succeeded = false;
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -592,7 +596,7 @@ function App() {
 
       const result: unknown = await response.json();
       if (isSuccessfulSubmission(result)) {
-        setFormMessage("Message sent successfully!");
+        succeeded = true;
         form.reset();
       } else {
         setFormMessage("Could not send message. Please try again.");
@@ -602,7 +606,15 @@ function App() {
       setFormMessage("Something went wrong. Please try again.");
       setFormError(true);
     } finally {
-      setIsSending(false);
+      // Let the right-to-left progress bar finish before showing the final tick.
+      const remaining = Math.max(0, 1200 - (performance.now() - startedAt));
+      window.setTimeout(() => {
+        setIsSending(false);
+        if (succeeded) {
+          setFormMessage("Message sent successfully!");
+          setIsSent(true);
+        }
+      }, remaining);
     }
   }
 
@@ -1140,10 +1152,18 @@ function App() {
                 </p>
                 <button
                   type="submit"
-                  className="btn btn-primary btn-pill btn-block"
+                  className={`btn btn-primary btn-pill btn-block send-btn${isSending ? " is-sending" : ""}${isSent ? " is-sent" : ""}`}
                   disabled={isSending}
                 >
-                  {isSending ? "Sending..." : "Send message ↗"}
+                  <span className="send-progress" aria-hidden="true" />
+                  <span className="send-label">
+                    {isSending ? "Sending..." : isSent ? "Message sent" : "Send message ↗"}
+                  </span>
+                  {isSent && (
+                    <span className="send-tick" aria-hidden="true">
+                      ✓
+                    </span>
+                  )}
                 </button>
               </form>
             </div>

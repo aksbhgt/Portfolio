@@ -1083,6 +1083,57 @@ img { display: block; max-width: 100%; }
 }
 .field input:focus, .field textarea:focus { border-bottom-color: var(--foreground); }
 .contact-card button:disabled { cursor: wait; opacity: .7; }
+.send-btn { position: relative; overflow: hidden; isolation: isolate; }
+.send-btn:disabled { opacity: 1; }
+.send-label, .send-tick { position: relative; z-index: 1; }
+/* Progress bar sweeps from the button's right end to its left start */
+.send-progress {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .34));
+  transform-origin: right center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.send-progress::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 26px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85));
+}
+.send-btn.is-sending .send-progress {
+  animation: send-progress 1.15s cubic-bezier(.35, 0, .2, 1) forwards;
+}
+@keyframes send-progress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+.send-btn.is-sent { background: #1c1d24; }
+.send-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  font-size: 13px;
+  font-weight: 700;
+  animation: send-tick-pop .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes send-tick-pop {
+  0% { opacity: 0; transform: scale(.3) rotate(-20deg); }
+  60% { opacity: 1; transform: scale(1.25) rotate(0deg); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .send-btn.is-sending .send-progress { animation-duration: .01ms; }
+  .send-tick { animation: none; }
+}
 .form-msg { font-size: 14px; min-height: 20px; }
 .form-msg.err { color: var(--destructive); }
 
