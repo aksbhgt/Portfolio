@@ -23,6 +23,7 @@ import localSkillspringLanding from "../assets/local-skillspring-landing.png";
 import localFormcraftValidation from "../assets/local-formcraft-validation.png";
 import deployedCampusflowDashboard from "../assets/deployed-campusflow-dashboard.png";
 import deployedOpenshelfSearchResults from "../assets/deployed-openshelf-search-results.png";
+import safelineWafDashboard from "../assets/safeline-waf-dashboard.png";
 import mitLecture from "../assets/mit-lecture.png";
 import mitGallery1 from "../assets/mit-gallery-1.png";
 import mitGallery2 from "../assets/mit-gallery-2.png";
@@ -348,6 +349,15 @@ const projects = [
     website: "https://cafe-finder.pages.dev/",
     image: cafeFinder,
     alt: "Cafe Finder homepage with café search and vibe tags preview",
+  },
+  {
+    title: "SafeLine WAF",
+    category: "WEB APPLICATION FIREWALL",
+    description:
+      "A custom lightweight Web Application Firewall that detects and blocks common web attacks while providing real-time security event monitoring through an interactive dashboard.",
+    href: "https://github.com/aksbhgt/safeline-waf",
+    image: safelineWafDashboard,
+    alt: "SafeLine WAF dashboard overview showing real-time security events",
   },
 ];
 
