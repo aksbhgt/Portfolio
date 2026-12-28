@@ -3,7 +3,7 @@ import { ProjectDeck, type Project } from "@/components/ui/scroll-stacking-cards
 import portrait from "../assets/akash-portrait.jpg";
 import portraitBack from "../assets/akash-portrait-back.png";
 import { FlipCard } from "./components/ui/fancy-flip-card";
-import agentMemory from "../assets/agent-memory.jpg";
+import agentMemory from "../assets/agent-memory.png";
 import bcaStudentCard from "../assets/bca-student-card.png";
 import cafeFinder from "../assets/cafe-finder.png";
 import careerAutopilot from "../assets/career-autopilot.webp";
@@ -351,7 +351,7 @@ const projects = [
       },
     ],
     image: agentMemory,
-    alt: "Agent Memory architecture diagram showing AI agents, MCP server, SQLite FTS5 and Obsidian vault",
+    alt: "Agent Memory project preview",
   },
   {
     title: "CareerPilot AI",
