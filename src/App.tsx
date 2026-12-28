@@ -364,7 +364,7 @@ const projects = [
     title: "SentinelForge  SOC & SIEM Home Lab",
     category: "SOC & SIEM",
     description:
-      "A lightweight, local-first Security Information and Event Management (SIEM) platform built to ingest Windows event logs, detect suspicious activity, investigate security alerts, and manage incidents using a Python backend and interactive React dashboard.",
+      "Local-first SIEM lab for Windows logs, threat alerts and incident response.",
     href: "https://github.com/aksbhgt/sentinelforge-soc-siem.git",
     image: sentinelforgeDashboard,
     alt: "SentinelForge dashboard overview showing Windows event monitoring and security alerts",
