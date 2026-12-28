@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ProjectDeck, type Project } from "@/components/ui/scroll-stacking-cards";
 import portrait from "../assets/akash-portrait.jpg";
 import portraitBack from "../assets/akash-portrait-back.png";
@@ -399,6 +399,7 @@ function App() {
   const [formMessage, setFormMessage] = useState("");
   const [formError, setFormError] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  const timelineRef = useRef<HTMLDivElement>(null);
   const [certPage, setCertPage] = useState(0);
   const certPageCount = Math.ceil(certificates.length / CERTIFICATES_PER_PAGE);
   const visibleCertificates = certificates.slice(
@@ -464,6 +465,74 @@ function App() {
     return () => {
       observer.disconnect();
       pendingTimers.forEach(window.clearTimeout);
+    };
+  }, []);
+
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+    const progress = timeline.querySelector<HTMLElement>(".timeline-progress");
+    const head = timeline.querySelector<HTMLElement>(".timeline-head");
+    const items = [...timeline.querySelectorAll<HTMLElement>(".timeline-item")];
+    if (!progress || !head) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      progress.style.transform = "scaleY(1)";
+      head.style.opacity = "0";
+      items.forEach((item) => item.classList.add("reached"));
+      return;
+    }
+
+    let raf = 0;
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      const rect = timeline.getBoundingClientRect();
+      const startY = rect.height + 24;
+      const endY = 8;
+      const fullLength = startY - endY;
+      const dotDistances = items.map((item) => {
+        const dot = item.querySelector<HTMLElement>(".dot-marker");
+        if (!dot) return Infinity;
+        const dotRect = dot.getBoundingClientRect();
+        return startY - (dotRect.top - rect.top + dotRect.height / 2);
+      });
+      const duration = 2400;
+      const t0 = performance.now();
+
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / duration);
+        const eased = 0.5 - 0.5 * Math.cos(Math.PI * t);
+        const traveled = fullLength * eased;
+        progress.style.transform = `scaleY(${eased})`;
+        head.style.top = `${startY - traveled}px`;
+        items.forEach((item, index) => {
+          if (traveled >= dotDistances[index]) item.classList.add("reached");
+        });
+        if (t < 1) {
+          raf = requestAnimationFrame(step);
+        } else {
+          head.style.opacity = "0";
+        }
+      };
+      raf = requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          start();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
+    );
+    observer.observe(timeline);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -718,8 +787,10 @@ function App() {
             <h3 className="h3 mt-8 maxw-2xl">
               A foundation built <span className="display-italic">step by step.</span>
             </h3>
-            <div className="timeline mt-14">
+            <div className="timeline mt-14" ref={timelineRef}>
               <div className="timeline-line" />
+              <div className="timeline-progress" aria-hidden="true" />
+              <div className="timeline-head" aria-hidden="true" />
               <TimelineItem
                 date="2025 — 2029"
                 title="Inspiria Knowledge Campus"
@@ -1299,11 +1370,14 @@ function TimelineItem({
   side: "left" | "right";
 }) {
   return (
-    <div className="timeline-item reveal">
-      <div className="dot-marker" />
+    <div className="timeline-item">
+      <div className="dot-marker" aria-hidden="true" />
       <div className={`ti-content ti-${side}`}>
         <div className="eyebrow">{date}</div>
-        <div className="ti-title">{title}</div>
+        <div className="ti-title-wrap">
+          <div className="ti-title">{title}</div>
+          <div className="ti-mirror" aria-hidden="true">{title}</div>
+        </div>
         <div className="muted small">{qualification}</div>
         {location && <div className="muted xs mt-1">{location}</div>}
       </div>

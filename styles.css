@@ -356,10 +356,41 @@ img { display: block; max-width: 100%; }
    7. Timeline
    ========================================================================== */
 .timeline { position: relative; }
-.timeline-line { position: absolute; top: 8px; bottom: 8px; left: 16px; width: 1px; background: var(--border); }
+.timeline-line { position: absolute; top: 8px; bottom: -24px; left: 16px; width: 1px; background: var(--border); }
 @media (min-width: 768px) { .timeline-line { left: 50%; } }
 
+/* Straight travel line rising from below St. Alphonsa through D.A.V. to Inspiria. */
+.timeline-progress {
+  position: absolute;
+  top: 8px;
+  bottom: -24px;
+  left: 15px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to top, var(--primary), var(--foreground));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--primary) 40%, transparent);
+  transform-origin: bottom;
+  transform: scaleY(0);
+  pointer-events: none;
+}
+@media (min-width: 768px) { .timeline-progress { left: calc(50% - 1px); } }
+.timeline-head {
+  position: absolute;
+  top: calc(100% + 24px);
+  left: 16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--foreground);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 25%, transparent),
+    0 0 18px color-mix(in srgb, var(--primary) 70%, transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+@media (min-width: 768px) { .timeline-head { left: 50%; } }
+
 .timeline-item { position: relative; padding-left: 48px; margin-bottom: 40px; }
+.timeline-item:last-child { margin-bottom: 0; }
 @media (min-width: 768px) {
   .timeline-item { padding-left: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
   .ti-right { text-align: right; }
@@ -373,12 +404,65 @@ img { display: block; max-width: 100%; }
   width: 12px;
   height: 12px;
   border-radius: 999px;
-  background: var(--primary);
+  background: var(--muted);
   box-shadow: 0 0 0 4px var(--background);
   transform: translateX(-50%);
+  transition: background .35s ease, box-shadow .35s ease;
 }
 @media (min-width: 768px) { .dot-marker { left: 50%; } }
+.timeline-item.reached .dot-marker {
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--background),
+    0 0 0 8px color-mix(in srgb, var(--primary) 22%, transparent);
+  animation: dot-touch .55s ease-out;
+}
+@keyframes dot-touch {
+  0% { transform: translateX(-50%) scale(1); }
+  45% { transform: translateX(-50%) scale(1.45); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+.ti-content {
+  opacity: 0;
+  transform: perspective(800px) rotateY(-12deg) scaleX(-0.92);
+  filter: blur(2px);
+  will-change: transform, opacity;
+}
+.timeline-item.reached .ti-content {
+  animation: ti-mirror-in .8s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes ti-mirror-in {
+  0% { opacity: 0; transform: perspective(800px) rotateY(-12deg) scaleX(-0.92); filter: blur(2px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: perspective(800px) rotateY(0deg) scaleX(1); filter: blur(0); }
+}
+.ti-title-wrap { display: flex; flex-direction: column; margin-bottom: 10px; }
 .ti-title { font-size: 20px; font-weight: 500; margin-top: 8px; }
+.ti-mirror {
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--foreground);
+  opacity: 0;
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, .85), transparent 65%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, .85), transparent 65%);
+  pointer-events: none;
+}
+.timeline-item.reached .ti-mirror { animation: ti-reflection .9s ease-out .12s both; }
+@keyframes ti-reflection {
+  0% { opacity: 0; }
+  35% { opacity: .14; }
+  100% { opacity: .08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-progress { transform: scaleY(1); }
+  .timeline-head { display: none; }
+  .timeline-item .ti-content { opacity: 1; transform: none; filter: none; }
+  .timeline-item .ti-mirror { opacity: .08; animation: none; }
+  .timeline-item.reached .dot-marker { animation: none; }
+}
 
 /* ==========================================================================
    8. Certifications & Lightbox
