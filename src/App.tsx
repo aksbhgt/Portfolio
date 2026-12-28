@@ -13,6 +13,8 @@ import certificate3 from "../assets/certificate-3.jpg";
 import certificate4 from "../assets/certificate-4.png";
 import certificate5 from "../assets/certificate-5.jpg";
 import certificate6 from "../assets/certificate-6.png";
+import certificate7 from "../assets/certificate-7.png";
+import certificate8 from "../assets/certificate-8.png";
 import creativeThinkerCard from "../assets/creative-thinker-card.png";
 import fresherCard from "../assets/fresher-card.png";
 import quoteFlow from "../assets/quoteflow.webp";
@@ -79,6 +81,20 @@ const certificates = [
     title: "Cybersecurity Fundamentals Associate (OCFA)",
     issuer: "OPSWAT Academy · 2026",
     note: "Completed the OPSWAT Academy Cybersecurity Fundamentals Associate (OCFA) program, building a foundation in core cybersecurity concepts and earning 1.25 CPE credits.",
+  },
+  {
+    image: certificate7,
+    alt: "OPSWAT Academy Introduction to Critical Infrastructure Protection (ICIP) certificate",
+    title: "Introduction to Critical Infrastructure Protection (ICIP)",
+    issuer: "OPSWAT Academy · 2026",
+    note: "Completed the OPSWAT Academy Introduction to Critical Infrastructure Protection (ICIP) program, earning 0.50 CPE credits with certification valid through December 2027.",
+  },
+  {
+    image: certificate8,
+    alt: "Cisco Networking Academy Networking Basics certificate of course completion",
+    title: "Networking Basics",
+    issuer: "Cisco Networking Academy · 2026",
+    note: "Earned the Cisco Networking Academy student-level credential for Networking Basics, covering network communication, Ethernet, IPv4/IPv6 addressing, routers, and connectivity troubleshooting.",
   },
 ];
 
