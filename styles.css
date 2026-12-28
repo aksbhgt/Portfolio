@@ -663,7 +663,14 @@ img { display: block; max-width: 100%; }
    12. Others — Scroll Stacking Cards (@aakashmehra)
    ========================================================================== */
 #others { scroll-margin-top: 64px; overflow-x: clip; }
-.others-heading-row { display: flex; flex-direction: column; gap: 16px; }
+.others-heading-row { display: flex; flex-direction: column; gap: 12px; }
+.others-section .others-heading-row { margin-bottom: -36px; }
+@media (min-width: 1024px) { .others-section .others-heading-row { margin-bottom: -76px; } }
+@media (min-width: 1280px) { .others-section .others-heading-row { margin-bottom: -140px; } }
+.others-section { padding-bottom: 24px; }
+@media (min-width: 768px) { .others-section { padding-bottom: 16px; } }
+#contact { padding-top: 24px; }
+@media (min-width: 768px) { #contact { padding-top: 16px; } }
 
 /* Minimal Tailwind utility fallbacks for scroll-stacking-cards (no Tailwind here). */
 .others-deck .relative { position: relative; }
@@ -693,7 +700,7 @@ img { display: block; max-width: 100%; }
 .others-deck [class*="aspect-[16/9]"] { aspect-ratio: 16 / 9; }
 .others-deck .object-cover { object-fit: cover; }
 .others-deck .object-top { object-position: center top; }
-.others-deck [class*="mt-[4svh]"] { margin-top: max(4svh, 72px); }
+.others-deck [class*="mt-[4svh]"] { margin-top: 4svh; }
 .others-deck .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
 .others-deck .py-3 { padding-top: .75rem; padding-bottom: .75rem; }
 .others-deck .pl-5 { padding-left: 1.25rem; }

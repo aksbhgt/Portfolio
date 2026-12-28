@@ -914,7 +914,6 @@ function App() {
               <h3 className="h2-lg">
                 Internship &amp; <span className="display-italic">learning.</span>
               </h3>
-              <p className="muted small">Scroll to deal through the cards below.</p>
             </div>
           </div>
           <ProjectDeck
