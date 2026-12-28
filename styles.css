@@ -687,9 +687,8 @@ img { display: block; max-width: 100%; }
 .others-deck [class*="h-[100svh]"] { height: 100svh; }
 .others-deck .w-full { width: 100%; }
 .others-deck [class*="w-[min(100%,calc(84svh*16/9),1480px)]"] {
-  width: min(100%, calc(84svh * 16 / 9), 1480px);
+  width: min(100%, calc(70svh * 16 / 9), 1180px);
 }
-.others-deck [class*="max-sm:w-full"] { width: 100%; }
 .others-deck [class*="max-sm:aspect-[4/5]"] { aspect-ratio: 4 / 5; }
 .others-deck [class*="aspect-[16/9]"] { aspect-ratio: 16 / 9; }
 .others-deck .object-cover { object-fit: cover; }
@@ -775,16 +774,16 @@ img { display: block; max-width: 100%; }
   .deck-card-content .internship-gallery { gap: 8px; }
 }
 @media (max-width: 639px) {
-  .deck-card-content .internship-card { gap: 14px; padding-top: 12px; }
+  .deck-card-content .internship-card { gap: 10px; padding-top: 12px; }
   .deck-card-content .internship-role { font-size: 21px; }
   .deck-card-content .internship-dates { margin-top: 4px; }
-  .deck-card-content .internship-description { margin-top: 6px; }
+  .deck-card-content .internship-description { margin-top: 6px; font-size: 11.5px; line-height: 1.4; }
   .deck-card-content .internship-subhead { margin-top: 8px; }
   .deck-card-content .internship-link { margin-top: 8px; }
   .deck-card-content .pills { gap: 4px; font-size: 10px; }
   .deck-card-content .pill { padding: 3px 7px; }
-  .deck-card-content .internship-shot img { aspect-ratio: auto; height: 56px; }
-  .deck-card-content .internship-shot-placeholder { aspect-ratio: auto; height: 56px; }
+  .deck-card-content .internship-shot img { aspect-ratio: auto; height: 46px; }
+  .deck-card-content .internship-shot-placeholder { aspect-ratio: auto; height: 46px; }
   .deck-card-content .certificate-placeholder { max-height: 140px; }
   .deck-card-content .certificate-placeholder.has-image img { height: 100%; object-fit: contain; }
   .others-deck [class*="text-[16px]"] { font-size: 14px; }
