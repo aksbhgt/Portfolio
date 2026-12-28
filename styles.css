@@ -271,11 +271,11 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
 }
 .portrait-back-face {
-  background: linear-gradient(180deg, #d8d2c8 0%, #b9b2a7 100%);
+  background: var(--muted);
 }
 .portrait-back-face img {
-  object-fit: contain;
-  object-position: center bottom;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .hero-grid {
