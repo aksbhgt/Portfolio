@@ -3,6 +3,7 @@ import { ProjectDeck, type Project } from "@/components/ui/scroll-stacking-cards
 import portrait from "../assets/akash-portrait.jpg";
 import portraitBack from "../assets/akash-portrait-back.png";
 import { FlipCard } from "./components/ui/fancy-flip-card";
+import { TextShimmer } from "@/components/ui/text-shimmer";
 import agentMemory from "../assets/agent-memory.png";
 import bcaStudentCard from "../assets/bca-student-card.png";
 import cafeFinder from "../assets/cafe-finder.png";
@@ -665,7 +666,14 @@ function App() {
 
             <div className="hero-stage">
               <h1 className="hero-title reveal">
-                <span className="outline">AKASH</span>
+                <TextShimmer
+                  as="span"
+                  duration={2.2}
+                  spread={10}
+                  className="akash-shimmer [--base-color:#d6d2ca] [--base-gradient-color:#1c1d24]"
+                >
+                  AKASH
+                </TextShimmer>
                 <span className="display-italic wave-word" aria-label="Bhagat">
                   {"Bhagat".split("").map((letter, index) => (
                     <span
