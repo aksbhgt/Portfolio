@@ -670,7 +670,7 @@ function App() {
                   as="span"
                   duration={2.2}
                   spread={10}
-                  className="akash-shimmer [--base-color:transparent] [--base-gradient-color:#1c1d24]"
+                  className="akash-shimmer [--base-color:transparent] [--base-gradient-color:#ffffff]"
                 >
                   AKASH
                 </TextShimmer>

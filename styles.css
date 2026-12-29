@@ -217,11 +217,13 @@ img { display: block; max-width: 100%; }
 @media (min-width: 640px) { .hero-title { font-size: 14vw; } }
 @media (min-width: 768px) { .hero-title { font-size: 11vw; } }
 .hero-title .outline { display: block; -webkit-text-stroke: 1.5px var(--foreground); color: transparent; }
-/* AKASH: outlined hero word with a light shimmer sweep passing through the fill. */
+/* AKASH: outlined hero word with a light shimmer sweep; no solid fill (page background shows through). */
 .hero-title .akash-shimmer {
   display: block;
   position: relative;
   -webkit-text-stroke: 1.5px var(--foreground);
+  --base-color: transparent;
+  --base-gradient-color: #1c1d24;
   color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
