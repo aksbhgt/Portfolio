@@ -11,11 +11,11 @@ import certificate1 from "../assets/certificate-1.jpg";
 import certificate2 from "../assets/certificate-2.jpg";
 import certificate3 from "../assets/certificate-3.jpg";
 import certificate4 from "../assets/certificate-4.png";
-import certificate5 from "../assets/certificate-5.jpg";
 import certificate6 from "../assets/certificate-6.png";
 import certificate7 from "../assets/certificate-7.png";
 import certificate8 from "../assets/certificate-8.png";
 import certificate9 from "../assets/certificate-9.png";
+import certificate10 from "../assets/certificate-10.png";
 import creativeThinkerCard from "../assets/creative-thinker-card.png";
 import fresherCard from "../assets/fresher-card.png";
 import quoteFlow from "../assets/quoteflow.webp";
@@ -93,11 +93,11 @@ const certificates = [
     note: "Completed the GitKraken Learn AI for Software Development course, gaining practical insights into AI-assisted software development workflows and modern development practices.",
   },
   {
-    image: certificate5,
-    alt: "be10x AI Tools Workshop completion certificate",
-    title: "AI Tools & Claude Workshop",
-    issuer: "be10x · 2026",
-    note: "Completed the be10x AI Tools & Claude Workshop, learning to create presentations with AI in under 5 minutes, analyze data in under 30 minutes, and code and debug using AI in under 10 minutes.",
+    image: certificate10,
+    alt: "Claude Code 101 certificate from Claude Academy",
+    title: "Claude Code 101",
+    issuer: "Claude Academy · 2026",
+    note: "Completed Claude Code 101 from Claude Academy, building foundational skills for working with Claude Code and AI-assisted development workflows.",
   },
   {
     image: certificate1,
