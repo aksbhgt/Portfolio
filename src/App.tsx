@@ -72,11 +72,11 @@ const certificates = [
     note: "Completed the OPSWAT Academy Introduction to Critical Infrastructure Protection (ICIP) program, earning 0.50 CPE credits with certification valid through December 2027.",
   },
   {
-    image: certificate4,
-    alt: "APJ-RAISE Research Foundations completion certificate",
-    title: "Research Foundations",
-    issuer: "APJ-RAISE · 2026",
-    note: "Completed the APJ-RAISE self-paced Research Foundations course, including a hands-on research proposal reviewed and approved, finishing with a final test score of 90%.",
+    image: certificate10,
+    alt: "Claude Code 101 certificate from Claude Academy",
+    title: "Claude Code 101",
+    issuer: "Claude Academy · 2026",
+    note: "Completed Claude Code 101 from Claude Academy, building foundational skills for working with Claude Code and AI-assisted development workflows.",
   },
   {
     image: certificate2,
@@ -93,11 +93,11 @@ const certificates = [
     note: "Completed the GitKraken Learn AI for Software Development course, gaining practical insights into AI-assisted software development workflows and modern development practices.",
   },
   {
-    image: certificate10,
-    alt: "Claude Code 101 certificate from Claude Academy",
-    title: "Claude Code 101",
-    issuer: "Claude Academy · 2026",
-    note: "Completed Claude Code 101 from Claude Academy, building foundational skills for working with Claude Code and AI-assisted development workflows.",
+    image: certificate4,
+    alt: "APJ-RAISE Research Foundations completion certificate",
+    title: "Research Foundations",
+    issuer: "APJ-RAISE · 2026",
+    note: "Completed the APJ-RAISE self-paced Research Foundations course, including a hands-on research proposal reviewed and approved, finishing with a final test score of 90%.",
   },
   {
     image: certificate1,
